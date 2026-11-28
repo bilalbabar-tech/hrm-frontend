@@ -1,0 +1,524 @@
+import { useEffect, useState } from "react";
+import { useSelector } from 'react-redux';
+import {
+  Award,
+  BadgeCheck,
+  BriefcaseBusiness,
+  CalendarDays,
+  CheckCircle2,
+  ClipboardCheck,
+  ClipboardList,
+  Clock3,
+  FileText,
+  MessageSquareText,
+  Percent,
+  Send,
+  Star,
+  UserRound,
+  Users
+} from "lucide-react";
+import MiniStat from "../../components/MiniStat";
+import DetailItem from "../../components/DetailItem";
+import SectionCardHeader from "../../components/SectionCardHeader";
+import apis from "../../apis";
+import { useMutation } from "@tanstack/react-query";
+import { formatDate1 } from "../../utils/helper";
+import { toast } from "react-toastify";
+
+const FACTORS = [
+  "Quality of Work",
+  "Efficiency & Effectiveness of Work",
+  "Job Knowledge / Understanding",
+  "Cooperation with Colleagues",
+  "Initiative & Responsibility",
+  "Attitude towards Job",
+  "Dependability",
+  "Punctuality",
+  "Understanding & Following Directions",
+  "Decision Making & Problem Solving",
+  "Adaptability",
+  "Professionalism",
+  "Safety & Health",
+  "Personal Appearance & Hygiene",
+];
+
+const cx = (...classes) => classes.filter(Boolean).join(" ");
+
+const averageRating = (ratings = []) => {
+  const values = ratings
+    .map((item) => Number(item.rating))
+    .filter((value) => value >= 1 && value <= 5);
+
+  return values.length
+    ? values.reduce((sum, value) => sum + value, 0) / values.length
+    : 0;
+};
+
+const formatAverage = (value) => (value ? value.toFixed(2) : "—");
+
+const getYear = (evaluation) =>
+  Number(evaluation.year || String(evaluation.period || "").slice(0, 4));
+
+const getQuarter = (quarter) => `Q${quarter}`;
+
+const getQuarterMonths = (quarter) => ({
+  1: "January – March",
+  2: "April – June",
+  3: "July – September",
+  4: "October – December",
+}[quarter] || "—");
+
+const TextArea = ({ className = "", ...props }) => (
+  <textarea
+    {...props}
+    className={cx(
+      "w-full resize-y rounded-xl border border-[#244663] bg-[#061426]/80 px-3.5 py-3 text-sm text-[#F0F7FF] outline-none transition placeholder:text-slate-600 focus:border-[#3989B8] focus:ring-2 focus:ring-sky-500/10",
+      className
+    )}
+  />
+);
+
+function EmployeeEvaluations({ evaluations, onRespond, isUpdating }) {
+  const current = evaluations[0];
+  const [decision, setDecision] = useState(current?.employeeResponse?.decision || "");
+  const [remarks, setRemarks] = useState(current?.employeeResponse?.remarks || "");
+
+  const calculateIncrementedSalary = (currentSalary, percentage) => {
+    return currentSalary + (currentSalary * percentage / 100);
+  };
+  const newSalary = current?.salaryIncrement.recommended ? calculateIncrementedSalary(current?.employeeId.salary, current?.salaryIncrement.percentage) : 0
+
+  if (!current) {
+    return (
+      <div className="rounded-2xl border border-[#1b3b5b] bg-[#081a2e] p-8 text-center">
+        <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-xl border border-[#3B9EFF]/20 bg-[#155575]/25 text-[#75C8F5]">
+          <ClipboardCheck size={22} />
+        </div>
+        <h3 className="mt-4 text-base font-semibold text-white">No Evaluation Available</h3>
+        <p className="mt-1 text-sm text-[#7A9BB8]">
+          Your manager has not submitted a performance evaluation yet.
+        </p>
+      </div>
+    );
+  }
+
+  const evaluationId = current.id || current._id;
+  const average = current.overallRating || averageRating(current.ratings);
+  const responseStatus =
+    current.employeeResponse?.decision === "agree"
+      ? "Agreed"
+      : current.employeeResponse?.decision === "disagree"
+        ? "Disagreed"
+        : "Pending Response";
+  const year = getYear(current);
+  const quarter = Number(current.quarter);
+  const salaryIncrement = current.salaryIncrement || {};
+  const incrementRecommended =
+    salaryIncrement.recommended === true || salaryIncrement.recommended === "yes";
+
+  return (
+    <div className="space-y-5">
+      {/* <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        <MiniStat
+          title="Evaluations Received"
+          value={evaluations.length}
+          subtitle="Submitted by your manager"
+          icon={ClipboardCheck}
+          tone="border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
+        />
+        <MiniStat
+          title="Latest Average"
+          value={`${formatAverage(average)}/5`}
+          subtitle={`${year} • ${getQuarter(quarter)}`}
+          icon={Award}
+          tone="border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
+        />
+        <MiniStat
+          title="Overall Assessment"
+          value={current.overallAssessment || "—"}
+          subtitle="Manager's assessment"
+          icon={Star}
+          tone="border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
+        />
+        <MiniStat
+          title="Your Response"
+          value={responseStatus}
+          subtitle="Acknowledgement status"
+          icon={BadgeCheck}
+          tone="border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
+        />
+      </div> */}
+
+      <SectionCardHeader
+        icon={FileText}
+        title="My Performance Evaluations"
+        subtitle="Review your manager's feedback and acknowledge each quarterly evaluation."
+        section="performanceEvaluations"
+      >
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
+          <DetailItem label="Employee" value={current.employeeId.name || "—"} icon={UserRound} />
+          <DetailItem label="Department" value={current.department.name || "—"} icon={BriefcaseBusiness} />
+          <DetailItem label="Evaluator / Manager" value={current.evaluator.name || "—"} icon={Users} />
+          <DetailItem
+            label="Evaluation Period"
+            value={`${year || "—"} • ${getQuarter(quarter)} (${getQuarterMonths(quarter)})`}
+            icon={CalendarDays}
+          />
+          <DetailItem label="Current Salary" value={current.employeeId.salary} icon={Users} />
+          <DetailItem label="Your Evaluator Submitted On" value={formatDate1(current.submittedAt) || "—"} icon={Clock3} />
+        </div>
+        {/* <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-4">
+          <DetailItem label="Average Rating" value={`${formatAverage(average)} / 5`} icon={Star} />
+          <DetailItem label="Overall Assessment" value={current.overallAssessment || "—"} icon={Award} />
+          <DetailItem label="Submitted On" value={formatDate1(current.submittedAt) || "—"} icon={Clock3} />
+          <DetailItem label="Expected Salary" value={newSalary} icon={Clock3} />
+        </div> */}
+      </SectionCardHeader>
+
+      {/* <SectionCardHeader
+        title="Performance Ratings & Manager Feedback"
+        subtitle="Your manager's ratings and comments for all performance factors."
+        icon={ClipboardList}
+        section="performanceRating"
+      >
+        <div className="space-y-3">
+          {(current.ratings || []).map((item, index) => (
+            <div
+              key={item.factor || index}
+              className="rounded-xl border border-[#244663] bg-[#061426]/55 p-3.5 sm:flex sm:items-start sm:gap-4"
+            >
+              <div className="flex min-w-0 flex-1 items-start gap-3">
+                <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-lg bg-[#155575]/30 text-xs font-bold text-sky-200">
+                  {index + 1}
+                </span>
+                <div className="min-w-0 flex-1">
+                  <p className="text-sm font-semibold text-[#E5F3FC]">{item.factor}</p>
+                  <p className="mt-1 text-xs text-[#7A9BB8]">
+                    {item.comments || "No comments provided."}
+                  </p>
+                </div>
+              </div>
+              <div className="mt-3 flex items-center gap-2 sm:mt-0">
+                <div className="flex gap-0.5 text-amber-300">
+                  {[1, 2, 3, 4, 5].map((number) => (
+                    <Star
+                      key={number}
+                      size={13}
+                      fill={item.rating >= number ? "currentColor" : "none"}
+                      className={item.rating >= number ? "" : "text-[#34516A]"}
+                    />
+                  ))}
+                </div>
+                <span className="text-sm font-bold text-white">{item.rating || 0}/5</span>
+              </div>
+            </div>
+          ))}
+        </div>
+      </SectionCardHeader> */}
+
+      {/* <SectionCardHeader
+        title="Evaluator's Comments"
+        subtitle="Overall feedback and final notes from your manager."
+        icon={MessageSquareText}
+        section="evaluatorComments"
+      >
+        <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#7A9BB8]">
+           Evaluator's Comments
+        </label>
+        <div className="rounded-xl border border-[#244663] bg-[#061426]/60 p-4 text-sm leading-6 text-[#C6D9E8]">
+          {current.evaluatorComments || "No evaluator comments provided."}
+        </div>
+        <div className="mt-4">
+          <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#7A9BB8]">
+            Final Notes Of Evaluator
+          </label>
+          <div className="rounded-xl border border-[#244663] bg-[#061426]/60 p-4 text-sm leading-6 text-[#C6D9E8]">
+            {current.finalNotes || "—"}
+          </div>
+        </div>
+      </SectionCardHeader> */}
+
+      {/* <SectionCardHeader
+        title="Salary Increment Recommendation"
+        subtitle="This is your manager's recommendation and is subject to HR/CEO approval."
+        icon={Percent}
+        section="salaryIncrement"
+      >
+        <div className="rounded-xl border border-[#244663] bg-[#061426]/60 p-4">
+          <div className="flex flex-wrap items-center justify-between gap-3">
+            <div>
+              <p className="text-xs text-[#7A9BB8]">Manager's Recommendation</p>
+              <p className="mt-1 text-base font-semibold text-white">
+                {salaryIncrement.recommended == null
+                  ? "Not specified"
+                  : incrementRecommended
+                    ? "Salary Increment Recommended"
+                    : "No Increment Recommended"}
+              </p>
+            </div>
+            {incrementRecommended && salaryIncrement.percentage != null && (
+              <div className="rounded-xl border border-emerald-400/20 bg-emerald-400/[0.08] px-4 py-2 text-center">
+                <p className="text-2xl font-bold text-emerald-300">{salaryIncrement.percentage}%</p>
+                <p className="text-[10px] uppercase tracking-wider text-[#7A9BB8]">Recommended</p>
+              </div>
+            )}
+          </div>
+          {salaryIncrement.remarks && (
+            <p className="mt-3 border-t border-[#244663] pt-3 text-sm leading-6 text-[#C6D9E8]">
+              {salaryIncrement.remarks}
+            </p>
+          )}
+          <p className="mt-3 text-xs text-[#7A9BB8]">
+            This recommendation does not change your salary automatically. Any increment requires final approval.
+          </p>
+        </div>
+      </SectionCardHeader> */}
+
+      {/* <SectionCardHeader
+        icon={MessageSquareText}
+        title="Your Acknowledgement"
+        subtitle="Agree or disagree with your manager's evaluation. A reason is required if you disagree."
+        section="acknowledgement"
+      >
+        {current.employeeResponse?.decision ? (
+          <div
+            className={cx(
+              "rounded-xl border p-4",
+              current.employeeResponse.decision === "agree"
+                ? "border-emerald-400/20 bg-emerald-400/[0.07]"
+                : "border-amber-400/20 bg-amber-400/[0.07]"
+            )}
+          >
+            <div className="flex items-center gap-2 text-sm font-semibold text-white">
+              {current.employeeResponse.decision === "agree" ? (
+                <CheckCircle2 size={18} className="text-emerald-300" />
+              ) : (
+                <MessageSquareText size={18} className="text-amber-300" />
+              )}
+              {current.employeeResponse.decision === "agree"
+                ? "You agreed with this evaluation"
+                : "You disagreed with this evaluation"}
+            </div>
+            {current.employeeResponse.remarks && (
+              <p className="mt-2 text-sm text-[#B7CAD9]">{current.employeeResponse.remarks}</p>
+            )}
+            <p className="mt-2 text-[11px] text-[#7A9BB8]">
+              Your response has been recorded.
+            </p>
+          </div>
+        ) : (
+          <>
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <button
+                type="button"
+                onClick={() => setDecision("agree")}
+                className={cx(
+                  "rounded-xl border p-4 text-left transition",
+                  decision === "agree"
+                    ? "border-emerald-300/40 bg-emerald-400/10"
+                    : "border-[#244663] bg-[#061426]/60 hover:border-emerald-400/30"
+                )}
+              >
+                <div className="flex items-center gap-2 text-sm font-semibold text-white">
+                  <CheckCircle2 size={18} className="text-emerald-300" /> I Agree
+                </div>
+                <p className="mt-1 text-xs text-[#7A9BB8]">
+                  I have reviewed and acknowledge this evaluation.
+                </p>
+              </button>
+              <button
+                type="button"
+                onClick={() => setDecision("disagree")}
+                className={cx(
+                  "rounded-xl border p-4 text-left transition",
+                  decision === "disagree"
+                    ? "border-amber-300/40 bg-amber-400/10"
+                    : "border-[#244663] bg-[#061426]/60 hover:border-amber-400/30"
+                )}
+              >
+                <div className="flex items-center gap-2 text-sm font-semibold text-white">
+                  <MessageSquareText size={18} className="text-amber-300" /> I Disagree
+                </div>
+                <p className="mt-1 text-xs text-[#7A9BB8]">
+                  I would like to provide a response or clarification.
+                </p>
+              </button>
+            </div>
+
+            {decision && (
+              <div className="mt-4">
+                <label className="mb-2 block text-[11px] font-semibold uppercase tracking-[0.08em] text-[#7A9BB8]">
+                  {decision === "disagree" ? "Reason for Disagreement (Optional)" : "Additional Remarks (Optional)"}
+                </label>
+                <TextArea
+                  rows={4}
+                  value={remarks}
+                  onChange={(event) => setRemarks(event.target.value)}
+                  placeholder={
+                    decision === "disagree"
+                      ? "Explain which points you disagree with and why..."
+                      : "Add an optional acknowledgement note..."
+                  }
+                />
+                <div className="mt-3 flex justify-end">
+                  <button
+                    type="button"
+                    disabled={isUpdating}
+                    onClick={() => onRespond(evaluationId, { decision, remarks })}
+                    className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#155575] to-[#0E3D56] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-950/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-40"
+                  >
+                    <Send size={15} /> {isUpdating ? 'Submiting The Response' : 'Submit Response'}
+                  </button>
+                </div>
+              </div>
+            )}
+          </>
+        )}
+      </SectionCardHeader> */}
+    </div>
+  );
+}
+
+export default function MyEvaluation() {
+  const { user } = useSelector((state) => state.auth);
+  const [myId, setMyId] = useState(user?.employeeId?._id)
+  const [evaluations, setEvaluations] = useState([]);
+  const latestEvaluation = [...evaluations].sort(
+    (a, b) => getYear(b) - getYear(a) || Number(b.quarter) - Number(a.quarter)
+  )[0];
+  const [selectedYear, setSelectedYear] = useState(
+    latestEvaluation ? getYear(latestEvaluation) : new Date().getFullYear()
+  );
+  const [selectedQuarter, setSelectedQuarter] = useState(
+    latestEvaluation ? Number(latestEvaluation.quarter) : Math.floor(new Date().getMonth() / 3) + 1
+  );
+  // const [evaluation, setEvaluation]
+
+  const { mutate: fetchMyEvaluation, isPending: isfetchingMyEvaluation } = useMutation({
+    mutationFn: () => apis.myEvaluation(myId, selectedYear, selectedQuarter),
+    onError: (error) => {
+      console.error("this is fetch my evaluation error", error);
+    },
+    onSuccess: ({ data }) => {
+      setEvaluations(data.data)
+    },
+  });
+
+  const { mutate: myEvaluationUpdate, isPending: isEvaluationUpdating } = useMutation({
+    mutationFn: (payload) => apis.myEvaluationUpdate(payload),
+    onError: (error) => {
+      console.error("this is evaluation update error", error);
+    },
+    onSuccess: () => {
+      fetchMyEvaluation()
+      toast.success("your answer is submitted");
+    },
+  });
+
+  const respond = (id, response) => {
+    const payload = {
+      ...response,
+      evaluationid: id,
+    };
+    myEvaluationUpdate(payload);
+  };
+
+  const today = new Date().toLocaleDateString("en-US", {
+    weekday: "long",
+    month: "long",
+    day: "numeric",
+    year: "numeric",
+  });
+
+  const submittedEvaluations = evaluations.filter(
+    (item) => ["submitted"].includes(item.status)
+  );
+  const availableYears = [...new Set(submittedEvaluations.map(getYear).filter(Boolean))]
+    .sort((a, b) => b - a);
+  const filteredEvaluations = submittedEvaluations.filter(
+    (item) => getYear(item) === Number(selectedYear) && Number(item.quarter) === Number(selectedQuarter)
+  );
+
+  useEffect(() => {
+    if (myId) {
+      fetchMyEvaluation()
+    }
+  }, [myId, selectedYear, selectedQuarter])
+
+  return (
+    <div className="min-h-full space-y-7 text-slate-100">
+      <div
+        className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center"
+        data-aos="fade-down"
+        data-aos-offset="40"
+        data-aos-delay="50"
+        data-aos-duration="700"
+      >
+        <div>
+          <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-sky-400">
+            <span className="h-1.5 w-1.5 rounded-full bg-sky-400 shadow-[0_0_10px_#3b9eff]" />
+            Employee Portal
+          </div>
+          <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">
+            My Evaluation
+          </h1>
+          <p className="mt-1.5 text-sm text-slate-400">
+            Review your quarterly performance feedback and submit your acknowledgement.
+          </p>
+        </div>
+        <div className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#244663] bg-[#0a1e33] px-3.5 py-2.5 text-sm text-slate-300">
+          <CalendarDays size={16} className="text-sky-400" />
+          {today}
+        </div>
+      </div>
+
+      <div className="rounded-2xl border border-[#1b3b5b] bg-gradient-to-br from-[#0b2038] to-[#071629] p-4 sm:p-5">
+        <div className="mb-4">
+          <h2 className="text-sm font-semibold text-white">Filter Evaluation</h2>
+          <p className="mt-1 text-xs text-[#7A9BB8]">
+            Select a performance year and quarter to view your evaluation.
+          </p>
+        </div>
+        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+          <div>
+            <label className="mb-2 block text-xs font-medium text-[#7A9BB8]">
+              Performance Year
+            </label>
+            <select
+              value={selectedYear}
+              onChange={(event) => setSelectedYear(Number(event.target.value))}
+              disabled={!availableYears.length}
+              className="w-full rounded-xl border border-[#244663] bg-[#061426] px-3 py-2.5 text-sm text-[#F0F7FF] outline-none focus:border-[#3989B8] disabled:opacity-50"
+            >
+              {(availableYears.length ? availableYears : [selectedYear]).map((year) => (
+                <option key={year} value={year}>{year}</option>
+              ))}
+            </select>
+          </div>
+          <div>
+            <label className="mb-2 block text-xs font-medium text-[#7A9BB8]">
+              Evaluation Quarter
+            </label>
+            <select
+              value={selectedQuarter}
+              onChange={(event) => setSelectedQuarter(Number(event.target.value))}
+              className="w-full rounded-xl border border-[#244663] bg-[#061426] px-3 py-2.5 text-sm text-[#F0F7FF] outline-none focus:border-[#3989B8]"
+            >
+              <option value={1}>Q1 — January to March</option>
+              <option value={2}>Q2 — April to June</option>
+              <option value={3}>Q3 — July to September</option>
+              <option value={4}>Q4 — October to December</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <EmployeeEvaluations
+        key={`${selectedYear}-${selectedQuarter}`}
+        evaluations={filteredEvaluations}
+        onRespond={respond}
+        isUpdating={isEvaluationUpdating}
+      />
+    </div>
+  );
+}

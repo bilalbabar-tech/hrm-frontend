@@ -382,10 +382,11 @@ export default function MyEvaluation() {
     mutationFn: (payload) => apis.myEvaluationUpdate(payload),
     onError: (error) => {
       console.error("this is evaluation update error", error);
+      toast.error(error || "Failed to submit self evaluation form.")
     },
     onSuccess: () => {
       fetchMyEvaluation();
-      toast.success("your answer is submitted");
+      toast.success("Your Self-Evaluation is submitted.");
     },
   });
 

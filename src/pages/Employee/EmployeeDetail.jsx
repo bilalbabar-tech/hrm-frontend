@@ -84,6 +84,7 @@ const EmployeeDetail = ({
           "permanentAddress",
           "workingStatus",
           "allowances",
+          "profilePhotoUrl",
           "status"
         ],
         populate: {
@@ -207,9 +208,13 @@ const EmployeeDetail = ({
           <div className="pointer-events-none absolute -right-12 -top-20 h-56 w-56 rounded-full bg-[#155575]/20 blur-3xl" />
           <div className="relative flex flex-col justify-between gap-5 md:flex-row md:items-center">
             <div className="flex min-w-0 items-center gap-4">
-              <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-xl font-bold text-white shadow-lg shadow-black/20 sm:h-[76px] sm:w-[76px]" style={{ background: getAvatarData(profileData?.name).color }}>
-                {getAvatarData(profileData?.name).initials}
-              </div>
+              {
+                profileData?.profilePhotoUrl && profileData?.profilePhotoUrl?.url != "" ?
+                  <img src={profileData?.profilePhotoUrl?.url} className="rounded-xl h-24 w-24 shadow-lg shadow-black/20 transition-transform duration-200 group-hover:scale-105 border border-white/10" /> 
+                  : <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-xl font-bold text-white shadow-lg shadow-black/20 sm:h-[76px] sm:w-[76px]" style={{ background: getAvatarData(profileData?.name).color }}>
+                    {getAvatarData(profileData?.name).initials}
+                  </div>
+              }
               <div className="min-w-0">
                 <div className="flex flex-wrap items-center gap-2">
                   <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
@@ -230,7 +235,7 @@ const EmployeeDetail = ({
                 </div> */}
                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-400">
                   <span className="inline-flex items-center gap-1.5"><UserRound size={14} className="text-sky-400" /> ID: {profileData?.empPrefix}</span>
-                  <span className="inline-flex items-center gap-1.5"><BriefcaseBusiness size={14} className="text-sky-400" /> Manager: {profileData?.manager?.name}</span>
+                  <span className="inline-flex items-center gap-1.5"><BriefcaseBusiness size={14} className="text-sky-400" /> Manager: {profileData?.manager?._id ? profileData?.manager?.name : "No Assigned"}</span>
                   <span className="inline-flex items-center gap-1.5"><CalendarDays size={14} className="text-sky-400" /> Joined: {formatDate1(profileData?.joiningDate)}</span>
                   <span className="inline-flex items-center gap-1.5"><MailIcon size={14} className="text-sky-400" /> Email: {profileData?.email}</span>
                 </div>

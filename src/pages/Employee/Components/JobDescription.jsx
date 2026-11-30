@@ -88,9 +88,10 @@ function FormFieldError({ name }) {
 
 const JobDescription = ({ hasAccess = true, employeeId }) => {
     const id = employeeId
-    const { user, permissions } = useSelector((state) => state.auth);
-    console.log("this is permissions", permissions)
-    console.log("this is user", user)
+    const { user } = useSelector((state) => state.auth);
+    const isHR = ["hr manager", "manager hr"].includes(
+        user?.role?.name?.trim().toLowerCase()
+    );
 
     const [jds, setJds] = useState(null);
     const [profileData, setProfileData] = useState(null);
@@ -226,16 +227,20 @@ const JobDescription = ({ hasAccess = true, employeeId }) => {
     return (
         <>
             <SectionCardHeader
-                title="Job Description"
-                subtitle="Manage employee job description"
+                title={user.employeeId._id?.toString() === employeeId.toString() ? "My Job Description" : "Employee Job Description"}
+                subtitle={
+                    user.employeeId._id?.toString() === employeeId.toString()
+                        ? "View your job responsibilities, duties and expectations"
+                        : "Manage and update employee job responsibilities and expectations"
+                }
                 icon={ClipboardList}
                 section="jobDescription"
                 employee={profileData}
                 sectionData={jds?.jobDescription}
-                onCreate={user.employeeId._id?.toString() === employeeId.toString() ? null : (!jobDescription?.summary && openCreateModal)}
+                onCreate={!isHR ? null : (!jobDescription?.summary && openCreateModal)}
                 // onEdit={jobDescription?.summary && openEditModal}
-                onEdit={user.employeeId._id?.toString() === employeeId.toString() ? null : (jobDescription?.summary && openEditModal)}
-            // hidden={}
+                onEdit={isHR ? (jobDescription?.summary && openEditModal) : null}
+                // hidden={}
             >
                 {isFetchingJds ? (
                     <EmptyState
@@ -244,8 +249,12 @@ const JobDescription = ({ hasAccess = true, employeeId }) => {
                     />
                 ) : !jobDescription ? (
                     <EmptyState
-                        title="No job description."
-                        description="Create a job description to define this employee's role."
+                        title={user.employeeId._id?.toString() === employeeId.toString() ? "Job Description Not Available" : "No Job Description Found"}
+                        description={
+                            user.employeeId._id?.toString() === employeeId.toString()
+                                ? "Your job description hasn't been added yet. Please contact HR for details about your role and responsibilities."
+                                : "Add a job description to define this employee's role, responsibilities and expectations."
+                        }
                     />
                 ) : (
                     <div className="mt-6 grid gap-5">
@@ -357,7 +366,7 @@ const JobDescription = ({ hasAccess = true, employeeId }) => {
                             : "Edit Job Description"
                     }
                 >
-                    <div className="flex max-h-[80vh] flex-col text-slate-100">
+                    <div className="flex-1 overflow-y-auto py-1 space-y-6 text-slate-100">
                         <Formik
                             key={modalMode}
                             initialValues={initialValues}
@@ -366,7 +375,7 @@ const JobDescription = ({ hasAccess = true, employeeId }) => {
                             onSubmit={handleSubmit}
                         >
                             {({ isSubmitting, dirty }) => (
-                                <Form className="flex min-h-0 flex-1 flex-col">
+                                <Form className="">
                                     <div className="space-y-5 overflow-y-auto p-5 sm:p-6">
                                         {/* Summary */}
                                         <div>
@@ -466,7 +475,7 @@ const JobDescription = ({ hasAccess = true, employeeId }) => {
                                             type="button"
                                             onClick={() => setIsModalOpen(false)}
                                             disabled={isSavingJds}
-                                            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-[#D6E8F8] transition hover:bg-white/[0.08] disabled:opacity-50"
+                                            className="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-[#D6E8F8] transition hover:bg-white/[0.08] disabled:opacity-50"
                                         >
                                             <X size={16} />
                                             Cancel
@@ -478,7 +487,7 @@ const JobDescription = ({ hasAccess = true, employeeId }) => {
                                                 isSavingJds ||
                                                 (modalMode === "edit" && !dirty)
                                             }
-                                            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#155575] to-[#0E6B83] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-950/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+                                            className="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-blue-400/30 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-950/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
                                         >
                                             <Save size={16} />
                                             {isSavingJds

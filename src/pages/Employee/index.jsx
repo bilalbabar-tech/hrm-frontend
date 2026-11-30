@@ -139,7 +139,7 @@ export default function Employees() {
                     onClick={openCreateModal}
                     icon={<Plus size={20} />}
                     text={"Add Employee"}
-                    className={"px-6 py-3 rounded-2xl gap-2 shadow-lg shadow-sky-950/30 hover:shadow-sky-900/40 transition-all"}
+                    className={"px-6 py-3 rounded-2xl gap-2 shadow-lg shadow-sky-950/30 hover:shadow-sky-900/40 transition-all border border-blue-400/30 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C]"}
                 />
             </div>
 

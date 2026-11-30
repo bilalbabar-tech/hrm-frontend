@@ -593,15 +593,19 @@ function ManagerDashboard({ team, onEvaluate }) {
             return (
               <div key={employee._id} className="flex flex-col gap-3 rounded-xl border border-[#244663] bg-[#061426]/60 p-3.5 sm:flex-row sm:items-center sm:p-4">
                 <div className="flex min-w-0 flex-1 items-center gap-3">
-                  <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#3B9EFF]/20 text-sm font-bold text-sky-200"
-                    style={{
-                      backgroundColor: getAvatarData(
-                        employee?.name
-                      ).color
-                    }}
-                  >
-                    {getAvatarData(employee.name).initials}
-                  </div>
+                  {
+                    employee?.profilePhotoUrl && employee?.profilePhotoUrl?.url != "" ?
+                      <img src={employee?.profilePhotoUrl?.url} className="rounded-xl h-11 w-12 shadow-lg shadow-black/20 transition-transform duration-200 group-hover:scale-105 border border-white/10" />
+                      : <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#3B9EFF]/20 text-sm font-bold"
+                        style={{
+                          backgroundColor: getAvatarData(
+                            employee?.name
+                          ).color
+                        }}
+                      >
+                        {getAvatarData(employee.name).initials}
+                      </div>
+                  }
                   <div className="min-w-0">
                     <p className="truncate text-sm font-semibold text-[#F0F7FF]">{employee.name}</p>
                     <p className="mt-0.5 text-xs text-[#7A9BB8] capitalize">{employee.designation} · {employee.department.name}</p>

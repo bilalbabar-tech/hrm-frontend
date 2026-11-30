@@ -21,6 +21,7 @@ import apis from "../../../apis";
 import { toast } from "react-toastify";
 import { formatDate1 } from "../../../utils/helper";
 import MiniStat from "../../../components/MiniStat";
+import { useSelector } from "react-redux";
 
 const primaryText = "text-[#F0F7FF]";
 const inputClass =
@@ -39,6 +40,7 @@ const calculateIncrement = (previous, current) => {
 
 const SalaryHistory = ({ section = "salaryHistory", employeeId }) => {
     const id = employeeId;
+    const { user } = useSelector((state) => state.auth);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [modalMode, setModalMode] = useState("create");
     const [editingId, setEditingId] = useState(null);
@@ -238,8 +240,12 @@ const SalaryHistory = ({ section = "salaryHistory", employeeId }) => {
                     </TableShell>
                 ) : (
                     <EmptyState
-                        title="No Salary History"
-                        description="Add the employee's initial salary record to start tracking salary changes."
+                        title={user.employeeId._id?.toString() === employeeId.toString() ? "No Salary Records Available" : "No Salary History"}
+                        description={
+                            user.employeeId._id?.toString() === employeeId.toString()
+                                ? "Your salary history is not available yet. Please contact HR if you need further information."
+                                : "Salary history will appear here automatically as salary increments and revisions are approved."
+                        }
                     />
                 )}
 

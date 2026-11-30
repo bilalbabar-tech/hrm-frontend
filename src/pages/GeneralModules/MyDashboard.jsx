@@ -137,8 +137,9 @@ function MiniStat({ title, value, subtitle, icon: Icon, tone }) {
 
 const MyDashboard = () => {
     const { user } = useSelector((state) => state.auth);
-    const [id, setId] = useState(user?.employeeId?._id);
+    // const [id, setId] = useState(user?.employeeId?._id);
     // const id = ;
+    const id = user?.employeeId?._id;
     const [notifications, setNotifications] = useState(notificationsSeed);
     const [showAllNotifications, setShowAllNotifications] = useState(false);
     const [checkedOut, setCheckedOut] = useState(false);
@@ -164,7 +165,8 @@ const MyDashboard = () => {
     });
 
     useEffect(() => {
-        if (id) {
+         if (!id) return;
+        // if (id) {
             const payload = {
                 fields: [
                     "name",
@@ -173,15 +175,17 @@ const MyDashboard = () => {
                     "joiningDate",
                     "department",
                     "email",
+                    "profilePhotoUrl",
                     "status"
                 ],
                 populate: {
-                    manager: ["name", "email", "designation"]
+                    manager: ["name", "email", "designation"],
+                    department: ["name"]
                 }
             }
             fetchEmployee(payload)
-        }
-    }, [id])
+        // }
+    }, [id, fetchEmployee])
 
     const markRead = (id) => setNotifications((current) => current.map((item) => item.id === id ? { ...item, unread: false } : item));
     const markAllRead = () => setNotifications((current) => current.map((item) => ({ ...item, unread: false })));
@@ -189,7 +193,7 @@ const MyDashboard = () => {
     const glassCard =
         "rounded-2xl border border-[#244663] bg-gradient-to-r from-[#0b2540] via-[#0a1d32] to-[#071629]";
 
-    if (!user) {
+    if (isFetchingEmployee) {
         return <MyDashboardSkeleton />;
     }
 
@@ -203,7 +207,7 @@ const MyDashboard = () => {
                         Employee Portal
                     </div>
                     <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">My Overview</h1>
-                    <p className="mt-1.5 text-sm text-slate-400">Welcome back, {employee.name}. Here's your personal work summary.</p>
+                    <p className="mt-1.5 text-sm text-slate-400">Welcome back, {profileData?.name}.</p>
                 </div>
                 <div className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#244663] bg-[#0a1e33] px-3.5 py-2.5 text-sm text-slate-300">
                     <CalendarDays size={16} className="text-sky-400" />
@@ -214,33 +218,33 @@ const MyDashboard = () => {
             {/* Employee profile strip */}
             <div className={`${glassCard} p-4 sm:p-6`}>
                 {/* grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-4 */}
-                <div className="pointer-events-none absolute -right-5 -top-20 h-56 w-56 rounded-full bg-[#155575]/20 blur-3xl" />
+                <div className="pointer-events-none absolute -right-2 -top-20 h-56 w-56 rounded-full bg-[#155575]/20 blur-3xl" />
                 <div className="relative flex flex-col justify-between gap-5 md:flex-row md:items-center">
                     <div className="flex min-w-0 items-center gap-4">
                         {
-                            user?.employeeId?.profilePhotoUrl && user?.employeeId?.profilePhotoUrl.url != "" ?
-                                <img src={user?.employeeId?.profilePhotoUrl?.url} className="rounded-xl h-24 w-24" />
-                                : <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-xl font-bold text-white shadow-lg shadow-black/20 sm:h-[76px] sm:w-[76px]" style={{ background: getAvatarData(user?.employeeId?.name).color }}>
-                                    {getAvatarData(user?.employeeId?.name).initials}
+                            profileData?.profilePhotoUrl && profileData?.profilePhotoUrl.url != "" ?
+                                <img src={profileData?.profilePhotoUrl?.url} className="rounded-xl h-24 w-24" />
+                                : <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-xl font-bold text-white shadow-lg shadow-black/20 sm:h-[76px] sm:w-[76px]" style={{ background: getAvatarData(profileData?.name).color }}>
+                                    {getAvatarData(profileData?.name).initials}
                                 </div>
                         }
                         <div className="min-w-0">
                             <div className="flex flex-wrap items-center gap-2">
                                 <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
-                                    {user?.employeeId?.name}
+                                    {profileData?.name}
                                 </h1>
-                                <StatusPill status={user?.employeeId?.status} />
+                                <StatusPill status={profileData?.status} />
                             </div>
                             <div className="mt-1 text-sm text-[#A9C2D9] capitalize flex items-center">
-                                <p className="font-bold text-white">{user?.employeeId?.designation || "Designation not assigned"}</p>
+                                <p className="font-bold text-white">{profileData?.designation || "Designation not assigned"}</p>
                                 <p className="px-2 text-white/30 font-extrabold">·</p>
-                                <p className="font-bold text-white">{user?.employeeId?.department?.name || "Department not assigned"}</p>
+                                <p className="font-bold text-white">{profileData?.department?.name || "Department not assigned"}</p>
                             </div>
                             <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-400">
-                                <span className="inline-flex items-center gap-1.5"><UserRound size={14} className="text-sky-400" /> ID: {user?.employeeId?.empPrefix}</span>
-                                <span className="inline-flex items-center gap-1.5"><BriefcaseBusiness size={14} className="text-sky-400" /> Manager: {user?.employeeId?.manager?._id ? user?.employeeId?.manager?.name : "No Assigned"}</span>
-                                <span className="inline-flex items-center gap-1.5"><CalendarDays size={14} className="text-sky-400" /> Joined: {formatDate1(user?.employeeId?.joiningDate)}</span>
-                                <span className="inline-flex items-center gap-1.5"><MailIcon size={14} className="text-sky-400" /> Email: {user?.employeeId?.email}</span>
+                                <span className="inline-flex items-center gap-1.5"><UserRound size={14} className="text-sky-400" /> ID: {profileData?.empPrefix}</span>
+                                <span className="inline-flex items-center gap-1.5"><BriefcaseBusiness size={14} className="text-sky-400" /> Manager: {profileData?.manager?._id ? profileData?.manager?.name : "No Assigned"}</span>
+                                <span className="inline-flex items-center gap-1.5"><CalendarDays size={14} className="text-sky-400" /> Joined: {formatDate1(profileData?.joiningDate)}</span>
+                                <span className="inline-flex items-center gap-1.5"><MailIcon size={14} className="text-sky-400" /> Email: {profileData?.email}</span>
                             </div>
                         </div>
                     </div>

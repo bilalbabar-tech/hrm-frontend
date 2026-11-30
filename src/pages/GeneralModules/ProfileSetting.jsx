@@ -429,7 +429,7 @@ const Settings = () => {
                         <button
                             type="submit"
                             disabled={isUpdatingPassword}
-                            className="cursor-pointer inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#155575] to-[#0E6B83] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-950/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+                            className="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-blue-400/30 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-950/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
                         >
                             <Save size={16} />
                             {isUpdatingPassword

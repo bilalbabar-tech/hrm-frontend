@@ -193,7 +193,7 @@ const MyProfile = ({ employee = {}, onBack = () => window.history.back() }) => {
                                 </div>
                             </div>
                         </div>
-                        <div className="flex shrink-0 flex-wrap gap-2">
+                        <div className="max-[450px]:hidden flex shrink-0 flex-wrap gap-2">
                             <button type="button" onClick={onBack} className="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-[#C5D9EA] transition hover:bg-white/[0.08]">
                                 <ArrowLeft size={15} />
                             </button>

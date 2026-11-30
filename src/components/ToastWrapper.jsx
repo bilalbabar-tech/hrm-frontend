@@ -5,9 +5,8 @@ const ToastWrapper = () => {
 
   return (
     <ToastContainer
-      position="top-right"
+      position="top-center"
       autoClose={2500}
-      hideProgressBar
       newestOnTop
       closeOnClick
       rtl={false}
@@ -17,13 +16,13 @@ const ToastWrapper = () => {
       transition={Flip}
       toastClassName={() =>
         `relative flex items-center text-textColor font-outfit text-sm md:text-base 
-   px-4 py-3 rounded-lg gap-x-2 shadow-lg border border-white/10`
+        px-4 py-3 rounded-lg gap-x-2 shadow-lg border border-blue-400/30 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C]`
       }
       toastStyle={{
-        background: `linear-gradient(to bottom right, #111111, ${color}, ${color})`,
-        backdropFilter: "blur(4px)",
-        WebkitBackdropFilter: "blur(4px)",
-        boxShadow: "0 4px 12px rgba(0,0,0,0.2)",
+        // background: `linear-gradient(to bottom right, #111111, ${color}, ${color})`,
+        // backdropFilter: "blur(4px)",
+        // WebkitBackdropFilter: "blur(4px)",
+        // boxShadow: "0 4px 12px rgba(0,0,0,0.2)",
       }}
       bodyClassName={() => "flex items-center gap-3"}
       closeButton={({ closeToast }) => (

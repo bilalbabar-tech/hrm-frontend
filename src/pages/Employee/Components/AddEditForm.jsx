@@ -596,7 +596,7 @@ const AddEditForm = ({
                                         isSubmitting ||
                                         isLoadingManagers
                                     }
-                                    className="flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-blue-400/30 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C] py-3.5 font-medium text-white shadow-[0_8px_24px_rgba(21,85,117,0.25)] transition-all duration-200 hover:shadow-[0_8px_28px_rgba(21,85,117,0.4)] disabled:cursor-not-allowed disabled:opacity-50"
+                                    className="font-semibold flex flex-1 cursor-pointer items-center justify-center gap-2 rounded-2xl border border-blue-400/30 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C] py-3.5 text-white shadow-[0_8px_24px_rgba(21,85,117,0.25)] transition-all duration-200 hover:shadow-[0_8px_28px_rgba(21,85,117,0.4)] disabled:cursor-not-allowed disabled:opacity-50"
                                 >
                                     <Save size={20} />
                                     {isEditMode

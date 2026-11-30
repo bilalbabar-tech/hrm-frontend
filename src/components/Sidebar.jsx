@@ -14,6 +14,10 @@ import {
   ClipboardList,
   Users,
   ShieldCheck,
+  BriefcaseBusiness,
+  PanelsTopLeft,
+  SlidersHorizontal,
+  LogOut,
 } from 'lucide-react';
 import { useDispatch, useSelector } from 'react-redux';
 import { logout } from '../redux/slices/authSlice';
@@ -253,11 +257,16 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
                         ${colors[section.title] || ""}
                         ${sidebarOpen
                             ? "opacity-100 max-w-44 translate-x-0"
-                            : "opacity-0 max-w-0 -translate-x-2"
+                            : null
                           }
                       `}
                       >
-                        {section.title.toUpperCase()}
+                        {sidebarOpen ? section.title.toUpperCase()
+                          : section.title.toLowerCase() == 'hr modules' ? <BriefcaseBusiness size={18} />
+                            : section.title.toLowerCase() == 'general modules' ? <PanelsTopLeft size={18} />
+                              : section.title.toLowerCase() == 'administration modules' ? <SlidersHorizontal size={18} />
+                                : null
+                        }
                       </span>
 
                       {section.items.length > 0 && (
@@ -309,7 +318,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
                                 }
                               }}
                               className={`
-                                h-11 mx-2 px-4
+                                h-11 mx-2 px-2
                                 flex items-center rounded-2xl
                                 overflow-hidden whitespace-nowrap
                                 transition-all duration-300 ease-in-out
@@ -374,19 +383,24 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
           </nav>
 
           {/* User Info at Bottom */}
-          <div className="p-4 border-t border-sky-300/10 mt-auto">
+          <div className="px-4 border-t border-sky-300/10 mt-auto">
             {/* hover:bg-zinc-900 cursor-pointer */}
             <div className="flex items-center gap-3 px-4 py-3 rounded-2xl justify-center">
-              <div className="w-12 h-12 rounded-full border border-sky-300/20 bg-gradient-to-br from-sky-400/30 via-blue-600/30 to-blue-950 flex items-center justify-center text-lg font-semibold text-sky-50 shadow-[0_0_20px_rgba(14,116,220,0.16)]">
-                {user ? getAvatarData(user?.employeeId?.name).initials : ""}
-              </div>
               {
                 sidebarOpen && (
-                  <div onClick={logoutHandler} className={`transition-all border border-sky-300/20 px-10 py-2 rounded-xl text-slate-200 transition-colors hover:border-rose-300/30 hover:bg-rose-400/[0.08] hover:text-rose-100 cursor-pointer ${sidebarOpen ? 'opacity-100' : 'lg:opacity-0'}`}>
-                    <p className=' font-bold'>Logout</p>
+                  <div className="w-12 h-12 rounded-full border border-sky-300/20 bg-gradient-to-br from-sky-400/30 via-blue-600/30 to-blue-950 flex items-center justify-center text-lg font-semibold text-sky-50 shadow-[0_0_20px_rgba(14,116,220,0.16)]">
+                    {user ? getAvatarData(user?.employeeId?.name).initials : ""}
                   </div>
                 )
               }
+
+              <div
+                onClick={logoutHandler}
+                className={`flex items-center justify-center gap-2 transition-all border border-blue-400/30 px-10 py-2 rounded-xl text-slate-200 hover:border-rose-300/30 hover:bg-rose-400/[0.08] hover:text-rose-100 cursor-pointer`}
+              >
+                <LogOut size={18} />
+                {sidebarOpen && <p className="font-bold">Logout</p>}
+              </div>
             </div>
           </div>
         </div>

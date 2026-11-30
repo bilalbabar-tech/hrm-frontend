@@ -166,18 +166,19 @@ function AllowanceInput({ name }) {
     );
 }
 
-function EmptyState({ type }) {
+function EmptyState({ type, user, employeeId }) {
     return (
         <div className="rounded-xl border border-dashed border-blue-200/15 bg-white/[0.02] px-4 py-8 text-center">
             <FileText size={20} className="mx-auto mb-3 text-[#75C8F5]" />
-            <p className={`text-sm font-medium ${primaryText}`}>No {type.toLowerCase()} allowance added</p>
-            <p className={`mt-1 text-xs ${mutedText}`}>Add a record to display its details here.</p>
+            {/* <p className={`text-sm font-medium ${primaryText}`}>No {type.toLowerCase()} allowance added</p> */}
+            <p className={`text-sm font-medium ${primaryText}`}>{user?.employeeId._id?.toString() === employeeId.toString() ? `No ${type.toLowerCase()} allowance available` : `No ${type.toLowerCase()} allowance added`}</p>
+            <p className={`mt-1 text-xs ${mutedText}`}>{user?.employeeId._id?.toString() === employeeId.toString() ? `You don't have any ${type.toLowerCase()} allowance records available at the moment. Please contact HR for more information.` : `No ${type.toLowerCase()} allowance record has been added for this employee yet.`}Add a record to display its details here.</p>
         </div>
     );
 }
 
-function AllowanceTable({ type, items, onEdit }) {
-    if (!items.length) return <EmptyState type={type} />;
+function AllowanceTable({ type, items, onEdit, user, employeeId }) {
+    if (!items.length) return <EmptyState type={type} user={user} employeeId={employeeId}/>;
     return (
         <TableShell headers={TYPES[type].headers}>
             {items.map((item) => (
@@ -210,6 +211,9 @@ function AllowanceTable({ type, items, onEdit }) {
 
 function Allowances({ employeeId, onSave }) {
     const { user } = useSelector((state) => state.auth);
+    const isHR = ["hr manager", "manager hr"].includes(
+        user?.role?.name?.trim().toLowerCase()
+    );
     const [profileData, setProfileData] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedType, setSelectedType] = useState("Petrol");
@@ -304,22 +308,22 @@ function Allowances({ employeeId, onSave }) {
     return (
         <div className="space-y-5">
             <SectionCardHeader
-                title="Allowances & Benefits"
-                subtitle="Manage Mobile, Petrol and Car allowances with their respective details and validity."
+                title={user?.employeeId._id?.toString() === employeeId.toString() ? "My Allowances & Benefits" : "Allowances & Benefits Management"}
+                subtitle={user?.employeeId._id?.toString() === employeeId.toString() ? "View your mobile, petrol and car allowances, including their details and validity." : "Manage employee mobile, petrol and car allowances, including their details and validity."}
                 icon={FileText}
                 employee={profileData}
             >
                 <div className="mb-5 grid gap-3 sm:grid-cols-2">
                     <MiniStat
-                        title="Active allowance records" 
-                        value={activeCount} 
+                        title="Active allowance records"
+                        value={activeCount}
                         subtitle="Currently active allowances"
-                        icon={ClipboardCheck} 
-                        tone="border-sky-400/20 bg-sky-400/10 text-sky-300" 
+                        icon={ClipboardCheck}
+                        tone="border-sky-400/20 bg-sky-400/10 text-sky-300"
                     />
                     <MiniStat
-                        title="Total active monthly amount" 
-                        value={currency(activeAmount)} 
+                        title="Total active monthly amount"
+                        value={currency(activeAmount)}
                         subtitle="Combined monthly allowance amount"
                         icon={HandCoins}
                         tone="border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
@@ -343,16 +347,15 @@ function Allowances({ employeeId, onSave }) {
                                         </div>
                                     </div>
                                     {/* Add Hide Logic */}
-                                    {
-                                        user.employeeId._id?.toString() === employeeId.toString() ? null
-                                            : <button type="button" onClick={() => openCreate(type)}
-                                                className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#155575] to-[#0E6B83] px-4 py-2.5 text-xs font-semibold text-white hover:brightness-110">
-                                                <Plus size={15} /> Add {type}
-                                            </button>
+                                    {isHR ? <button type="button" onClick={() => openCreate(type)}
+                                        className="inline-flex items-center gap-2 rounded-xl border border-blue-400/30 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C] px-4 py-2.5 text-xs font-semibold text-white hover:brightness-110">
+                                        <Plus size={15} /> Add {type}
+                                    </button>
+                                        : null
                                     }
                                 </div>
                                 <p className="mb-3 text-xs text-[#8FB4D2]">{records.length} record{records.length === 1 ? "" : "s"}</p>
-                                <AllowanceTable type={type} items={records} onEdit={(item) => openEdit(type, item)} />
+                                <AllowanceTable type={type} items={records} onEdit={(item) => openEdit(type, item)} user={user} employeeId={employeeId}/>
                             </section>
                         );
                     })}
@@ -362,7 +365,7 @@ function Allowances({ employeeId, onSave }) {
 
             {isModalOpen && (
                 <ModalWrapper setIsModalOpen={setIsModalOpen} title={`${editingId ? "Edit" : "Add"} ${selectedType} Allowance`}>
-                    <div className="flex max-h-[80vh] flex-col text-slate-100">
+                    <div className="flex-1 overflow-y-auto py-1 space-y-6 text-slate-100">
                         <Formik
                             key={`${selectedType}-${editingId || "new"}`}
                             initialValues={initialValues}
@@ -386,11 +389,11 @@ function Allowances({ employeeId, onSave }) {
                                     </div>
                                     <div className="flex flex-wrap justify-end gap-3 border-t border-white/10 bg-[#08182A]/80 p-4 sm:px-6">
                                         <button type="button" onClick={() => setIsModalOpen(false)}
-                                            className="inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-[#D6E8F8] hover:bg-white/[0.08]">
+                                            className="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-white/10 bg-white/[0.04] px-4 py-2.5 text-sm font-medium text-[#D6E8F8] hover:bg-white/[0.08]">
                                             <X size={16} /> Cancel
                                         </button>
                                         <button type="submit" disabled={isAddingAllowances || (editingId && !dirty)}
-                                            className="inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#155575] to-[#0E6B83] px-5 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">
+                                            className="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-blue-400/30 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C] px-5 py-2.5 text-sm font-semibold text-white disabled:cursor-not-allowed disabled:opacity-50">
                                             <Save size={16} /> {isAddingAllowances ? "Saving..." : editingId ? "Save Changes" : `Add ${selectedType}`}
                                         </button>
                                     </div>

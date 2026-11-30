@@ -8,7 +8,6 @@ import MiniStat from '../../../components/MiniStat';
 const mutedText = "text-[#7A9BB8]";
 
 const EmployeeOverview = ({ profileData }) => {
-    console.log("this is profileData", profileData)
     const formatCurrency = (amount = 0) =>
     `PKR ${Number(amount || 0).toLocaleString("en-PK")}`;
 

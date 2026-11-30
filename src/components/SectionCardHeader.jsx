@@ -52,7 +52,7 @@ const SectionCardHeader = ({
                             <button
                                 type="button"
                                 onClick={() => onEdit(section, employee, sectionData)}
-                                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-blue-300/15 bg-white/[0.05] px-4 py-2.5 text-sm font-semibold text-[#B9DDF5] transition hover:bg-white/10"
+                                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-blue-400/30 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C] px-4 py-2.5 text-sm font-semibold text-[#B9DDF5] transition hover:bg-white/10"
                                 title={`Edit ${section}`}
                             >
                                 <Pencil size={15} />
@@ -64,7 +64,7 @@ const SectionCardHeader = ({
                             <button
                                 type="button"
                                 onClick={() => onCreate(section, employee)}
-                                className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-gradient-to-r from-[#155575] to-[#0E3D56] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-950/20 transition hover:brightness-110"
+                                className="inline-flex cursor-pointer items-center gap-2 rounded-xl border border-blue-400/30 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C] px-4 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-950/20 transition hover:brightness-110"
                                 title={`Create ${section}`}
                             >
                                 <Plus size={15} />

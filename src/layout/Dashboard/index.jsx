@@ -109,15 +109,15 @@ export const DashboardLayout = () => {
                                 to={'/employee/profile-settings'}
                                 // type="button"
                                 aria-label="User profile"
-                                className="flex items-center gap-3 rounded-xl p-2 text-left transition hover:bg-white/[0.04] focus:outline-none focus:ring-2 focus:ring-sky-400/40"
+                                className="flex items-center gap-3 rounded-xl max-[450px]:p-0 p-2 text-left transition hover:bg-white/[0.04] focus:outline-none focus:ring-2 focus:ring-sky-400/40"
                             >
                                 {
                                     user?.employeeId?.profilePhotoUrl && user?.employeeId?.profilePhotoUrl?.url != "" ?
-                                        <div className="hidden min-[768px]:flex min-[768px]:justify-center min-[768px]:items-center min-[768px]:gap-2">
+                                        <div className="max-[450px]:flex max-[450px]:gap-2 max-[450px]:justify-end max-[450px]:items-center min-[768px]:flex min-[768px]:justify-center min-[768px]:items-center min-[768px]:gap-2">
                                             <img src={user?.employeeId?.profilePhotoUrl?.url} className="rounded h-10 w-11" />
                                             <div>
-                                                <p className="text-sm font-medium leading-4 text-slate-100 capitalize">{user?.employeeId?.name}</p>
-                                                <p className="mt-1 text-xs text-slate-500 capitalize">{user?.employeeId?.designation}</p>
+                                                <p className="max-[450px]:text-xs text-sm font-medium leading-4 text-slate-100 capitalize">{user?.employeeId?.name}</p>
+                                                <p className="mt-1 max-[450px]:text-[11px] max-[450px]:truncate max-[450px]:w-28 text-xs text-slate-500 capitalize">{user?.employeeId?.designation}</p>
                                             </div>
                                         </div>
                                         : <>

@@ -8,6 +8,7 @@ import apis from "../../apis";
 import { formatDate1, getAvatarData } from "../../utils/helper";
 import { Formik, Form, ErrorMessage } from "formik";
 import HrEvaluationSkeleton from "./skeleton/HrEvaluationSkeleton";
+import { toast } from "react-toastify";
 
 const cx = (...classes) => classes.filter(Boolean).join(" ");
 const getId = (value) => value && typeof value === "object" ? value._id || value.id || "" : value || "";
@@ -288,14 +289,18 @@ function EvaluationList({ evaluations = [], onSelect, search, setSearch }) {
                     return (
                         <button type="button" key={getId(item._id)} onClick={() => onSelect(item)} className="flex w-full flex-col cursor-pointer gap-3 rounded-xl border border-[#244663] bg-[#061426]/55 p-4 text-left transition hover:border-sky-400/30 hover:bg-white/[0.025] sm:flex-row sm:items-center sm:justify-between">
                             <div className="flex min-w-0 items-center gap-3">
-                                <div
-                                    className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-bold"
-                                    style={{
-                                        backgroundColor: getAvatarData(item?.employeeId?.name).color
-                                    }}
-                                >
-                                    {getAvatarData(item?.employeeId?.name).initials}
-                                </div>
+                                {
+                                    item?.employeeId?.profilePhotoUrl && item?.employeeId?.profilePhotoUrl?.url != "" ?
+                                        <img src={item?.employeeId?.profilePhotoUrl?.url} className="rounded-xl h-11 w-12 shadow-lg shadow-black/20 transition-transform duration-200 group-hover:scale-105 border border-white/10" />
+                                        : <div
+                                            className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-bold"
+                                            style={{
+                                                backgroundColor: getAvatarData(item?.employeeId?.name).color
+                                            }}
+                                        >
+                                            {getAvatarData(item?.employeeId?.name).initials}
+                                        </div>
+                                }
                                 <div className="min-w-0">
                                     <p className="truncate text-sm font-semibold text-[#F0F7FF]">{item.employeeId.name}</p>
                                     <p className="mt-0.5 truncate text-xs text-[#7A9BB8] capitalize font-bold">{item.department.name} · {item.employeeId?.designation}</p>
@@ -338,10 +343,6 @@ function EvaluationReview({ evaluation, onBack, onApproval, isUpdating }) {
         setError("");
         onApproval(getId(evaluation._id), { status: decision, remarks: remarks.trim(), approvePercentage: decision === "rejected" ? 0 : approvedPercentage });
     };
-
-    console.log("this is evaluation", evaluation)
-
-    console.log("this is response.remarks", response.remarks)
 
     return (
         <div className="space-y-5">
@@ -539,9 +540,11 @@ export default function HrEvaluation({ onApproval, isUpdating = false }) {
         mutationFn: (values) => apis.finalEvaluationUpdate(values),
         onError: (error) => {
             console.error("this is updating evaluation status error", error);
+            toast.error(error || "Failed to update final evaluation form.")
         },
         onSuccess: ({ data }) => {
             allEvaluation();
+            toast.success("Evaluation has been done.")
             setSelectedEvaluation(null);
         },
     });
@@ -555,6 +558,19 @@ export default function HrEvaluation({ onApproval, isUpdating = false }) {
             ...payload,
             evaluationid: id
         }
+
+        const rawPercentage = values?.approvePercentage;
+        const approvePercentage = Number(rawPercentage);
+        if (
+            values?.approvePercentage === "" ||
+            values?.approvePercentage == null ||
+            /\s/.test(String(rawPercentage)) ||
+            !Number.isFinite(approvePercentage)
+        ) {
+            toast.error("Approval percentage must be a valid number");
+            return;
+        }
+        
         updateEvaluationStatus(values)
 
         // if (typeof onApproval !== "function") {

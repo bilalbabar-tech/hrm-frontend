@@ -16,6 +16,7 @@ import SectionCardHeader from "../../../components/SectionCardHeader";
 import ModalWrapper from "../../../components/ModalWrapper";
 import { formatDate1 } from "../../../utils/helper";
 import apis from "../../../apis";
+import { useSelector } from "react-redux";
 
 const mutedText = "text-[#7A9BB8]";
 const inputClass =
@@ -64,6 +65,7 @@ function EmployeeDocuments({
     documents: documentsProp,
     employeeId
 }) {
+    const { user } = useSelector((state) => state.auth);
     const [profileData, setProfileData] = useState(null);
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [selectedCategory, setSelectedCategory] = useState("identity");
@@ -278,8 +280,12 @@ function EmployeeDocuments({
     return (
         <div>
             <SectionCardHeader
-                title="Employee Documents"
-                subtitle="Upload and manage identity, employment, educational and other supporting documents."
+                title={user?.employeeId._id?.toString() === employeeId.toString() ? "My Documents" : "Employee Documents Management"}
+                subtitle={
+                    user?.employeeId._id?.toString() === employeeId.toString()
+                        ? "View and access your identity, employment, educational and other uploaded documents."
+                        : "Upload, organize and manage employee identity, employment, educational and other supporting documents."
+                }
                 icon={FileText}
                 section={section}
                 employee={employee}
@@ -327,7 +333,7 @@ function EmployeeDocuments({
                                 <button
                                     type="button"
                                     onClick={() => openUploadModal(category.value)}
-                                    className="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-[#3B9EFF]/20 bg-[#155575]/15 px-3 py-2 text-xs font-semibold text-[#B9D8EE] transition hover:border-[#3B9EFF]/40 hover:bg-[#155575]/30"
+                                    className="cursor-pointer inline-flex items-center gap-1.5 rounded-lg border border-blue-400/30 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C] px-3 py-2 text-xs font-semibold text-white transition hover:border-[#3B9EFF]/40 hover:bg-white/10"
                                 >
                                     <Upload size={13} /> Upload
                                 </button>
@@ -414,7 +420,7 @@ function EmployeeDocuments({
 
             {isModalOpen && (
                 <ModalWrapper setIsModalOpen={closeUploadModal} title="Upload Employee Documents">
-                    <form onSubmit={handleUpload} className="flex max-h-[82vh] flex-col text-slate-100">
+                    <form onSubmit={handleUpload} className="flex-1 overflow-y-auto py-1 space-y-6 text-slate-100">
                         <div className="space-y-5 overflow-y-auto p-5 sm:p-6">
                             <div>
                                 <label className={labelClass}>Document Category</label>
@@ -522,7 +528,7 @@ function EmployeeDocuments({
                             <button
                                 type="submit"
                                 disabled={isUploading || selectedFiles.length === 0 || !title.trim()}
-                                className="cursor-pointer inline-flex items-center gap-2 rounded-xl bg-gradient-to-r from-[#155575] to-[#0E3D56] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-950/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+                                className="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-blue-400/30 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-sky-950/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
                             >
                                 {isUploading ? (
                                     <span className="h-4 w-4 animate-spin rounded-full border-2 border-white/30 border-t-white" />

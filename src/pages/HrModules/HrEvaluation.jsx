@@ -203,75 +203,78 @@ function EvaluationList({ evaluations = [], onSelect, search, setSearch }) {
     return (
         <SectionCardHeader icon={ClipboardCheck} title="Submitted Evaluations" subtitle="Review quarterly performance evaluations submitted by managers." section="hrEvaluationList">
             {/* <div className="mb-4 grid grid-cols-1 gap-3 md:grid-cols-3"> */}
-            <Formik
-                initialValues={defaultEmployee}
-                validationSchema={{}}
-                enableReinitialize
-                onSubmit={handleSubmit}
-            >
-                {({
-                    values,
-                    setFieldValue,
-                }) => {
-                    return (
-                        <Form
-                            className="space-y-6"
-                            encType="multipart/form-data"
-                        >
-                            <div className="grid grid-cols-3 gap-4 pb-5">
-                                <div>
-                                    <label className="mb-2 block text-sm font-medium text-[#B8D4F0]">
-                                        Company
-                                    </label>
-                                    <CustomSelect
-                                        value={values.company}
-                                        disabled={isLoadingCompanies}
-                                        loading={isLoadingCompanies}
-                                        placeholder="Select Company"
-                                        onChange={(companyId) => {
-                                            setFieldValue("company", companyId);
-                                            setFieldValue("station", "");
-                                            setFieldValue("department", "");
-                                            setFieldValue("managerId", "");
-                                            setStations([]);
-                                            // setDepartments([]);
-                                            // setManagers([]);
-                                            if (companyId) fetchAllStationByCompany(companyId);
-                                        }}
-                                        options={companies.map((company) => ({
-                                            value: company._id,
-                                            label: `${company.name} - ${company.code}`,
-                                        }))}
-                                    />
-                                    <FormFieldError name="company" />
+            {/* Start */}
+                {/* <Formik
+                    initialValues={defaultEmployee}
+                    validationSchema={{}}
+                    enableReinitialize
+                    onSubmit={handleSubmit}
+                >
+                    {({
+                        values,
+                        setFieldValue,
+                    }) => {
+                        return (
+                            <Form
+                                className="space-y-6"
+                                encType="multipart/form-data"
+                            >
+                                <div className="grid grid-cols-3 gap-4 pb-5">
+                                    <div>
+                                        <label className="mb-2 block text-sm font-medium text-[#B8D4F0]">
+                                            Company
+                                        </label>
+                                        <CustomSelect
+                                            value={values.company}
+                                            disabled={isLoadingCompanies}
+                                            loading={isLoadingCompanies}
+                                            placeholder="Select Company"
+                                            onChange={(companyId) => {
+                                                setFieldValue("company", companyId);
+                                                setFieldValue("station", "");
+                                                setFieldValue("department", "");
+                                                setFieldValue("managerId", "");
+                                                setStations([]);
+                                                // setDepartments([]);
+                                                // setManagers([]);
+                                                if (companyId) fetchAllStationByCompany(companyId);
+                                            }}
+                                            options={companies.map((company) => ({
+                                                value: company._id,
+                                                label: `${company.name} - ${company.code}`,
+                                            }))}
+                                        />
+                                        <FormFieldError name="company" />
+                                    </div>
+                                    <div>
+                                        <label className="mb-2 block text-sm font-medium text-[#B8D4F0]">
+                                            Station
+                                        </label>
+                                        <CustomSelect
+                                            value={values.station}
+                                            disabled={!values.company || isLoadingStations}
+                                            loading={isLoadingStations}
+                                            placeholder="Select Station"
+                                            onChange={(stationId) => {
+                                                setFieldValue("station", stationId);
+                                                setFieldValue("department", "");
+                                                setFieldValue("managerId", "");
+                                                setDepartments([]);
+                                                setManagers([]);
+                                                if (stationId) fetchAllDepartByStation(stationId);
+                                            }}
+                                            options={stations.map((station) => ({ value: station._id, label: station.name }))}
+                                        />
+                                        <FormFieldError name="station" />
+                                    </div>
                                 </div>
-                                <div>
-                                    <label className="mb-2 block text-sm font-medium text-[#B8D4F0]">
-                                        Station
-                                    </label>
-                                    <CustomSelect
-                                        value={values.station}
-                                        disabled={!values.company || isLoadingStations}
-                                        loading={isLoadingStations}
-                                        placeholder="Select Station"
-                                        onChange={(stationId) => {
-                                            setFieldValue("station", stationId);
-                                            setFieldValue("department", "");
-                                            setFieldValue("managerId", "");
-                                            setDepartments([]);
-                                            setManagers([]);
-                                            if (stationId) fetchAllDepartByStation(stationId);
-                                        }}
-                                        options={stations.map((station) => ({ value: station._id, label: station.name }))}
-                                    />
-                                    <FormFieldError name="station" />
-                                </div>
-                            </div>
-                        </Form>
-                    )
-                }
-                }
-            </Formik>
+                            </Form>
+                        )
+                    }
+                    }
+                </Formik> */}
+            {/* End */}
+
             {/* <div className="relative">
                     <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6689A5]" />
                     <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search employee or manager..." className="w-full rounded-xl border border-[#244663] bg-[#061426]/80 py-2.5 pl-9 pr-3 text-sm text-[#F0F7FF] outline-none placeholder:text-slate-600 focus:border-[#3989B8]" />

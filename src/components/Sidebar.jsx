@@ -24,6 +24,8 @@ import { logout } from '../redux/slices/authSlice';
 import logo from '../assets/ts-logo.png';
 import logoS from '../assets/ts-logo-s.png';
 import apis from '../apis';
+import pasl from "../assets/pasl-logo.png";
+import bns from "../assets/bns-logo.png";
 import { getAvatarData } from '../utils/helper';
 
 const sidebarSections = [
@@ -177,7 +179,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
           {/* Logo Header */}
           <div className="relative h-14 border-b border-sky-300/10 flex items-center mx-3 mb-4 overflow-hidden bg-gradient-to-r from-sky-400/[0.04] via-transparent to-blue-400/[0.03]">
             <img
-              src={logo}
+              src={pasl}
               alt="DevCRM Logo"
               className={`
                 absolute h-10 w-full object-contain
@@ -190,7 +192,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
             />
 
             <img
-              src={logoS}
+              src={pasl}
               alt="DevCRM Logo"
               className={`
                 absolute h-10 w-full object-contain

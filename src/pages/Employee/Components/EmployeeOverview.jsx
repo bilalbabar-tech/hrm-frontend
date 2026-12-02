@@ -1,17 +1,22 @@
 import SectionCardHeader from '../../../components/SectionCardHeader'
-import { Award, BadgeCheck, BadgeDollarSign, BriefcaseBusiness, Building2, CalendarDays, ClipboardList, HandCoins, HeartPulse, Mail, MapPin, Phone, ShieldCheck, UserRound, Users, Wallet } from 'lucide-react'
+import { Award, BadgeCheck, BadgeDollarSign, Banknote, BriefcaseBusiness, Building2, CalendarDays, ClipboardList, FileText, HandCoins, HeartPulse, Mail, MapPin, Phone, Receipt, ShieldCheck, UserRound, Users, Wallet } from 'lucide-react'
 import DetailItem from '../../../components/DetailItem';
 import StatusPill from '../../../components/StatusPill';
 import { formatDate1 } from '../../../utils/helper';
 import MiniStat from '../../../components/MiniStat';
+import { useMutation } from '@tanstack/react-query';
+import apis from '../../../apis';
+import { useEffect, useState } from 'react';
 
 const mutedText = "text-[#7A9BB8]";
 
 const EmployeeOverview = ({ profileData }) => {
-    const formatCurrency = (amount = 0) =>
-    `PKR ${Number(amount || 0).toLocaleString("en-PK")}`;
+    const [salaryTax, setSalaryTax] = useState(null)
 
-        const activeAmount = profileData?.allowances?.reduce((sum, item) =>
+    const formatCurrency = (amount = 0) =>
+        `PKR ${Number(amount || 0).toLocaleString("en-PK")}`;
+
+    const activeAmount = profileData?.allowances?.reduce((sum, item) =>
         String(item.status).toLowerCase() === "active" ? sum + Number(item.amount || 0) : sum, 0);
 
     const activeAllowances = (profileData?.allowances || []).filter(
@@ -21,31 +26,54 @@ const EmployeeOverview = ({ profileData }) => {
         (total, item) => total + Number(item.amount || 0), 0
     );
     const totalPackage = Number(profileData?.salary || 0) + totalAllowances;
+
+    const { mutate: calculateTax, isPending } = useMutation({
+        mutationFn: (value) => apis.calculateTax(value),
+        onError: (error) => {
+            console.error("Failed to fetch salary tax", error);
+        },
+        onSuccess: ({ data }) => {
+            setSalaryTax(data.data)
+        },
+    });
+
+    useEffect(() => {
+        if (profileData?.salary) {
+            calculateTax({ salary: profileData?.salary, taxYear: "2026-27" })
+        }
+    }, [profileData])
+
     return (
         <div className="space-y-5">
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                <MiniStat 
-                    title="Current Basic Salary" 
-                    value={formatCurrency(profileData?.salary)} 
-                    subtitle={`Monthly basic salary`} 
-                    icon={Wallet} 
-                    tone="border-emerald-400/20 bg-emerald-400/10 text-emerald-300" 
+                <MiniStat
+                    title="Current Monthly Salary"
+                    value={formatCurrency(profileData?.salary)}
+                    subtitle="Employee's current gross monthly salary"
+                    icon={Wallet}
+                    tone="border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
                 />
-                <MiniStat 
-                    title="Monthly Allowances" 
-                    value={formatCurrency(activeAmount)} 
-                    subtitle={`${activeAllowances.length} active allowance(s)`} 
-                    icon={HandCoins} 
+                <MiniStat
+                    title="Monthly Income Tax"
+                    value={formatCurrency(Math.round(salaryTax?.monthlyTax || 0))}
+                    subtitle="Estimated monthly income tax deduction"
+                    icon={Receipt}
                     tone="border-sky-400/20 bg-sky-400/10 text-sky-300"
                 />
-                <MiniStat 
-                    title="Total Monthly Package" 
-                    value={formatCurrency(totalPackage)} 
-                    subtitle={`Basic salary + active allowances`} 
-                    icon={BadgeDollarSign} 
+                <MiniStat
+                    title="Annual Gross Salary"
+                    value={formatCurrency(salaryTax?.annualSalary)}
+                    subtitle="Total annual salary"
+                    icon={Banknote}
                     tone="border-violet-400/20 bg-violet-400/10 text-violet-300"
                 />
-                {/* <MiniStat title="Promotions" value={2} subtitle={`Recorded career changes`} icon={Award} tone="border-emerald-400/20 bg-emerald-400/10 text-emerald-300" /> */}
+                <MiniStat
+                    title="Annual Income Tax"
+                    value={formatCurrency(Math.round(salaryTax?.annualTax))}
+                    subtitle="Total estimated income tax for the financial year"
+                    icon={FileText}
+                    tone="border-amber-400/20 bg-amber-400/10 text-amber-300"
+                />
             </div>
 
             <SectionCardHeader
@@ -60,7 +88,7 @@ const EmployeeOverview = ({ profileData }) => {
                     <DetailItem label="Father Name" value={profileData?.fatherName} icon={UserRound} />
                     <DetailItem label="Gender" value={profileData?.gender} icon={Users} />
                     <DetailItem label="CNIC" value={profileData?.cnic} icon={ShieldCheck} />
-                    <DetailItem label="Email Address" value={profileData?.email} icon={Mail} check={true}/>
+                    <DetailItem label="Email Address" value={profileData?.email} icon={Mail} check={true} />
                     <DetailItem label="Phone Number" value={profileData?.phone} icon={Phone} />
                     <DetailItem label="Temporary Address" value={profileData?.temporaryAddress} icon={MapPin} />
                     <DetailItem label="Permanent Address" value={profileData?.permanentAddress} icon={MapPin} />

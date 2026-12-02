@@ -116,8 +116,6 @@ export default function Employees() {
         mutateFetchEmlpoyees({ page: currentPage, limit: perPage });
     }, [currentPage, perPage]);
 
-    console.log("this is employees", employees[1])
-
     return (
         <div className="space-y-8 text-slate-100">
             <div
@@ -195,11 +193,11 @@ export default function Employees() {
                                                         className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-white/10 text-base font-bold text-white shadow-lg shadow-black/20 transition-transform duration-200 group-hover:scale-105"
                                                         style={{
                                                             backgroundColor: getAvatarData(
-                                                                emp?.name
+                                                                emp?.name || ""
                                                             ).color
                                                         }}
                                                     >
-                                                        {getAvatarData(emp?.name).initials}
+                                                        {getAvatarData(emp?.name || "").initials}
                                                     </div>
                                             }
                                             <div className="min-w-0">
@@ -277,7 +275,7 @@ export default function Employees() {
                         {
                             isEditMode && (
                                 <div className="flex items-center gap-4 rounded-2xl border border-sky-400/15 bg-slate-900/50 p-4">
-                                    <div className={`w-20 h-20 rounded-3xl flex items-center justify-center text-4xl font-bold text-white`} style={{ backgroundColor: getAvatarData(currentEmployee?.name).color }}>
+                                    <div className={`w-20 h-20 rounded-3xl flex items-center justify-center text-4xl font-bold text-white`} style={{ backgroundColor: getAvatarData(currentEmployee?.name || "").color }}>
                                         {getAvatarData(currentEmployee.name || "").initials}
                                     </div>
                                     <div>

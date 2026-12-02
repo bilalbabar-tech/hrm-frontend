@@ -224,8 +224,8 @@ const MyDashboard = () => {
                         {
                             profileData?.profilePhotoUrl && profileData?.profilePhotoUrl.url != "" ?
                                 <img src={profileData?.profilePhotoUrl?.url} className="rounded-xl h-24 w-24" />
-                                : <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-xl font-bold text-white shadow-lg shadow-black/20 sm:h-[76px] sm:w-[76px]" style={{ background: getAvatarData(profileData?.name).color }}>
-                                    {getAvatarData(profileData?.name).initials}
+                                : <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-xl font-bold text-white shadow-lg shadow-black/20 sm:h-[76px] sm:w-[76px]" style={{ background: getAvatarData(profileData?.name || "").color }}>
+                                    {getAvatarData(profileData?.name || "").initials}
                                 </div>
                         }
                         <div className="min-w-0">

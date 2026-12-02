@@ -14,20 +14,21 @@ export default function RolesPermissions() {
   const [activeTab, setActiveTab] = useState("roles"); // "roles" | "employee-access"
 
   return (
-    <div className="space-y-8">
+    <div className="space-y-8 text-slate-100 overflow-hidden">
       <div>
-        <h1 className="text-3xl font-semibold">Roles &amp; Permissions</h1>
-        <p className="mt-1 text-zinc-400">
+        <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Roles &amp; Permissions</h1>
+        <p className="mt-1.5 text-sm text-slate-400">
           Access Control, Defines who can view, edit, delete, or add data and resources.
         </p>
       </div>
 
-      <div className="flex gap-2 rounded-2xl border border-blue-500/20 bg-[#0A1E3A] p-1.5 w-fit">
+      {/* <div className="flex flex-wrap gap-1 rounded-2xl border border-[#244663] bg-gradient-to-r from-[#0b2540] via-[#0a1d32] to-[#071629] p-1.5 w-fit"> */}
+      <div className="flex flex-wrap gap-1 rounded-2xl border border-[#1b3b5b] bg-[#081a2e]/90 shadow-[0_10px_35px_rgba(0,0,0,0.12)] p-1.5 w-fit">
         <button
           onClick={() => setActiveTab("roles")}
           className={`cursor-pointer px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 ${activeTab === "roles"
-              ? "bg-[#228BE6] text-white shadow-lg shadow-blue-900/30"
-              : "text-[#7A9BB8] hover:text-[#F0F7FF] hover:bg-blue-500/10"
+              ? "border border-blue-400/25 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C]"
+              : "border border-transparent text-[#8EABC4] hover:bg-white/[0.045] hover:text-[#D7E9F7]"
             }`}
         >
           Roles
@@ -36,8 +37,8 @@ export default function RolesPermissions() {
         <button
           onClick={() => setActiveTab("employee-access")}
           className={`cursor-pointer px-5 py-2.5 rounded-xl text-sm font-medium transition-all duration-300 ${activeTab === "employee-access"
-              ? "bg-[#228BE6] text-white shadow-lg shadow-blue-900/30"
-              : "text-[#7A9BB8] hover:text-[#F0F7FF] hover:bg-blue-500/10"
+              ? "border border-blue-400/25 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C]"
+              : "border border-transparent text-[#8EABC4] hover:bg-white/[0.045] hover:text-[#D7E9F7]"
             }`}
         >
           Employee Access
@@ -182,7 +183,7 @@ function RolesTab() {
       <div className="flex justify-end">
         <button
           onClick={openCreateModal}
-          className="cursor-pointer bg-blue-600 hover:bg-blue-700 px-5 py-2.5 rounded-2xl flex items-center gap-2 font-medium"
+          className="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-blue-400/25 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-950/20 transition hover:brightness-110"
         >
           <Plus size={18} />
           Add New Role
@@ -203,7 +204,7 @@ function RolesTab() {
           roles.map((role) => (
             <div
               key={role._id}
-              className="bg-[#0A1E3A] border border-blue-500/20 rounded-3xl p-6 space-y-4 shadow-lg shadow-blue-950/20 transition-all duration-300 hover:border-blue-400/40 hover:shadow-blue-900/20"
+              className="relative overflow-hidden rounded-2xl border border-[#1b3b5b] bg-[#081a2e]/90 shadow-[0_10px_35px_rgba(0,0,0,0.12)] p-5 sm:p-6 space-y-4 transition-all duration-300 hover:border-[#3B9EFF]/35"
             >
               <div className="flex items-start justify-between">
                 <div className="flex items-center gap-3">
@@ -224,14 +225,14 @@ function RolesTab() {
                   <div className="flex gap-1">
                     <button
                       onClick={() => openEditModal(role)}
-                      className="p-2 rounded-xl text-[#7A9BB8] hover:bg-blue-500/10 hover:text-[#3B9EFF] transition-colors"
+                      className="p-2 rounded-xl text-[#7A9BB8] hover:bg-blue-500/10 hover:text-[#3B9EFF] transition-colors cursor-pointer"
                     >
                       <Edit2 size={16} />
                     </button>
 
                     <button
                       onClick={() => mutateDeleteRole(role._id)}
-                      className="p-2 rounded-xl text-[#7A9BB8] hover:bg-red-500/10 hover:text-red-400 transition-colors"
+                      className="p-2 rounded-xl text-[#7A9BB8] hover:bg-red-500/10 hover:text-red-400 transition-colors cursor-pointer"
                     >
                       <Trash2 size={16} />
                     </button>
@@ -243,14 +244,14 @@ function RolesTab() {
                 {role.permissions.slice(0, 4).map((p) => (
                   <span
                     key={p.module}
-                    className="px-3 py-1 bg-[#061426] border border-blue-500/10 rounded-full text-xs text-[#B8D4F0]"
+                    className="px-3 py-1 bg-[#061426] border border-[#244663]/60 rounded-full text-xs text-[#B8D4F0]"
                   >
                     {p.module}
                   </span>
                 ))}
 
                 {role.permissions.length > 4 && (
-                  <span className="px-3 py-1 bg-[#061426] border border-blue-500/10 rounded-full text-xs text-[#7A9BB8]">
+                  <span className="px-3 py-1 bg-[#061426] border border-[#244663]/60 rounded-full text-xs text-[#7A9BB8]">
                     +{role.permissions.length - 4} more
                   </span>
                 )}
@@ -278,26 +279,26 @@ function RolesTab() {
           >
             <div className="p-6 space-y-6 overflow-y-auto">
               <div>
-                <label className="block text-sm text-zinc-400 mb-2">Role Name</label>
+                <label className="block text-sm text-[#7A9BB8] mb-2">Role Name</label>
                 <input
                   type="text"
                   value={currentRole.name}
                   onChange={(e) => setCurrentRole({ ...currentRole, name: e.target.value })}
                   placeholder="e.g. Sales Manager"
                   disabled={isEditMode && roles.find((r) => r._id === currentRole.id)?.isSystemRole}
-                  className="w-full bg-zinc-950 border border-zinc-700 rounded-2xl px-4 py-3 outline-none focus:border-blue-500"
+                  className="w-full bg-[#061426] border border-[#244663] rounded-2xl px-4 py-3 outline-none focus:border-[#3B9EFF]/70"
                 />
               </div>
 
               <div>
-                <p className="text-sm text-zinc-400 mb-3">Module-wise Permissions</p>
-                <div className="rounded-2xl border border-zinc-800 overflow-hidden">
+                <p className="text-sm text-[#7A9BB8] mb-3">Module-wise Permissions</p>
+                <div className="overflow-x-auto rounded-2xl border border-[#244663] bg-[#061426]/60 custom-sidebar-scroll">
                   <table className="w-full text-sm">
                     <thead>
-                      <tr className="bg-zinc-950 border-b border-zinc-800">
-                        <th className="text-left px-4 py-3 font-medium text-zinc-400">Module</th>
+                      <tr className="bg-[#081C34] border-b border-[#244663]">
+                        <th className="text-left px-4 py-3 font-medium text-[#7A9BB8]">Module</th>
                         {ACTION_LIST.map((action) => (
-                          <th key={action} className="px-3 py-3 text-center font-medium text-zinc-400 capitalize">
+                          <th key={action} className="px-3 py-3 text-center font-medium text-[#7A9BB8] capitalize">
                             {action}
                           </th>
                         ))}
@@ -307,7 +308,7 @@ function RolesTab() {
                       {Object.entries(groupedModules).map(([groupName, modules]) => (
                         <React.Fragment key={groupName}>
                           {/* Group Subheading */}
-                          <tr className="bg-[#061426] border-y border-blue-500/20">
+                          <tr className="bg-[#061426] border-y border-[#244663]">
                             <td
                               colSpan={ACTION_LIST.length + 1}
                               className="px-4 py-3 font-semibold text-[#3B9EFF] text-sm"
@@ -320,7 +321,7 @@ function RolesTab() {
                           {modules.map((module) => (
                             <tr
                               key={module.key}
-                              className="border-b border-blue-500/10 hover:bg-blue-500/[0.06] transition-colors duration-200"
+                              className="border-b border-[#244663]/50 transition-colors duration-200 hover:bg-blue-400/[0.05]"
                             >
                               <td className="px-4 py-3 text-[#D5E7F8]">
                                 {module.label}
@@ -356,14 +357,14 @@ function RolesTab() {
 
               {formError && <p className="text-sm text-red-400">{formError}</p>}
             </div>
-            <div className="flex gap-3 border-t border-zinc-800 px-6 py-5">
-              <button onClick={closeModal} className="flex-1 py-3.5 rounded-2xl border border-zinc-700 hover:bg-zinc-800">
+            <div className="flex flex-wrap gap-3 border-t border-white/10 bg-[#08182A]/80 px-5 py-4 sm:px-6">
+              <button onClick={closeModal} disabled={isSaving} className="flex-1 py-3.5 rounded-2xl border border-[#244663] hover:bg-[#0A1E33] cursor-pointer disabled:cursor-not-allowed disabled:opacity-60">
                 Cancel
               </button>
               <button
                 onClick={saveRole}
                 disabled={isSaving}
-                className="flex-1 py-3.5 bg-blue-600 hover:bg-blue-700 rounded-2xl font-medium flex items-center justify-center gap-2 disabled:opacity-60"
+                className="flex-1 cursor-pointer inline-flex items-center justify-center gap-2 rounded-xl border border-blue-400/25 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C] py-3 text-sm font-semibold text-white shadow-lg shadow-cyan-950/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-60"
               >
                 {isSaving ? <Loader2 size={20} className="animate-spin" /> : <Save size={20} />}
                 {isEditMode ? "Update Role" : "Add Role"}
@@ -486,7 +487,8 @@ function EmployeeAccessTab() {
 
   return (
     <div className="space-y-6">
-      <div className="bg-[#0A1E3A] border border-blue-500/20 rounded-3xl p-6 space-y-6 shadow-lg shadow-blue-950/20">
+      {/* <div className="rounded-2xl border border-[#244663] bg-gradient-to-r from-[#0b2540] via-[#0a1d32] to-[#071629] p-5 sm:p-6 space-y-6 shadow-[0_12px_35px_rgba(2,8,23,0.2)]"> */}
+      <div className="rounded-2xl border border-[#1b3b5b] bg-[#081a2e]/90 shadow-[0_10px_35px_rgba(0,0,0,0.12)] p-5 sm:p-6 space-y-6">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div>
             <label className="block text-sm text-[#7A9BB8] mb-2">
@@ -496,7 +498,7 @@ function EmployeeAccessTab() {
             <select
               value={selectedEmployeeId}
               onChange={(e) => selectEmployee(e.target.value)}
-              className="cursor-pointer w-full bg-[#061426] text-[#F0F7FF] border border-blue-500/20 rounded-2xl px-4 py-3 outline-none focus:border-[#3B9EFF] focus:ring-2 focus:ring-blue-500/10 transition-all"
+              className="cursor-pointer w-full rounded-2xl border border-blue-400/20 bg-[#061426] px-4 py-3 text-sm text-[#F0F7FF] outline-none transition-all focus:border-[#3B9EFF]/70 focus:ring-2 focus:ring-[#3B9EFF]/15"
             >
               <option value="">Select Employee</option>
               {employees.map((emp) => (
@@ -517,7 +519,7 @@ function EmployeeAccessTab() {
                 value={selectedRoleId}
                 onChange={(e) => setSelectedRoleId(e.target.value)}
                 disabled={!selectedEmployeeId}
-                className="flex-1 bg-[#061426] text-[#F0F7FF] border border-blue-500/20 rounded-2xl px-4 py-3 outline-none focus:border-[#3B9EFF] focus:ring-2 focus:ring-blue-500/10 transition-all disabled:opacity-50"
+                className="flex-1 rounded-2xl border border-blue-400/20 bg-[#061426] px-4 py-3 text-sm text-[#F0F7FF] outline-none transition-all focus:border-[#3B9EFF]/70 focus:ring-2 focus:ring-[#3B9EFF]/15 disabled:opacity-50"
               >
                 <option value="">Select Role</option>
                 {roles.map((role) => (
@@ -530,7 +532,7 @@ function EmployeeAccessTab() {
               <button
                 onClick={saveRoleAssignment}
                 disabled={!selectedEmployeeId || !selectedRoleId || isSavingRole}
-                className="cursor-pointer px-5 py-3 bg-[#228BE6] hover:bg-[#3B9EFF] text-white rounded-2xl font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 transition-all shadow-lg shadow-blue-900/20"
+                className="cursor-pointer px-5 py-3 bg-gradient-to-r from-[#155575] to-[#0E3D56] hover:brightness-110 text-white rounded-2xl font-medium disabled:opacity-50 disabled:cursor-not-allowed flex items-center gap-2 transition-all shadow-lg shadow-blue-900/20"
               >
                 {isSavingRole && (
                   <Loader2 size={16} className="animate-spin" />
@@ -543,7 +545,8 @@ function EmployeeAccessTab() {
       </div>
 
       {selectedEmployeeId && selectedRoleId && (
-        <div className="bg-[#0A1E3A] border border-blue-500/20 rounded-3xl p-6 space-y-6 shadow-lg shadow-blue-950/20">
+        // <div className="rounded-2xl border border-[#244663] bg-gradient-to-r from-[#0b2540] via-[#0a1d32] to-[#071629] p-5 sm:p-6 space-y-6 shadow-[0_12px_35px_rgba(2,8,23,0.2)]">
+        <div className="rounded-2xl border border-[#1b3b5b] bg-[#081a2e]/90 shadow-[0_10px_35px_rgba(0,0,0,0.12)] p-5 sm:p-6 space-y-6">
           <div>
             <h3 className="font-semibold text-[#F0F7FF]">
               Individual Overrides (Exceptions)
@@ -577,7 +580,7 @@ function EmployeeAccessTab() {
               <button
                 onClick={saveOverrides}
                 disabled={isSavingOverrides}
-                className="cursor-pointer w-full py-3.5 bg-[#228BE6] hover:bg-[#3B9EFF] text-white rounded-2xl font-medium flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed mt-5 transition-all duration-300 shadow-lg shadow-blue-900/20"
+                className="cursor-pointer w-full py-3.5 bg-gradient-to-r from-[#155575] to-[#0E3D56] hover:brightness-110 text-white rounded-2xl font-medium flex items-center justify-center gap-2 disabled:opacity-60 disabled:cursor-not-allowed mt-5 transition-all duration-300 shadow-lg shadow-blue-900/20"
               >
                 {isSavingOverrides ? (
                   <Loader2 size={20} className="animate-spin" />
@@ -600,26 +603,26 @@ function OverrideTable({ title, accent, overrides, onToggle }) {
   return (
     <div>
       <p className={`text-sm font-medium mb-3 ${accent}`}>{title}</p>
-      <div className="rounded-2xl border border-zinc-800 overflow-hidden">
+      <div className="overflow-x-auto rounded-2xl border border-[#244663] bg-[#061426]/60 custom-sidebar-scroll">
         <table className="w-full text-sm">
           <thead>
-            <tr className="bg-zinc-950 border-b border-zinc-800">
-              <th className="text-left px-4 py-3 font-medium text-zinc-400">Modules</th>
+            <tr className="bg-[#081C34] border-b border-[#244663]">
+              <th className="text-left px-4 py-3 font-medium text-[#7A9BB8]">Modules</th>
               {ACTION_LIST.map((action) => (
-                <th key={action} className="px-3 py-3 text-center font-medium text-zinc-400 capitalize">
+                <th key={action} className="px-3 py-3 text-center font-medium text-[#7A9BB8] capitalize">
                   {action}
                 </th>
               ))}
             </tr>
           </thead>
-          <tbody className="divide-y divide-zinc-800">
+          <tbody className="divide-y divide-[#244663]/60">
             {Object.entries(groupedModules).map(([groupName, modules]) => (
               <React.Fragment key={groupName}>
                 {/* Group Subheading */}
-                <tr className="bg-zinc-800/60">
+                <tr className="bg-[#0B2540]/80">
                   <td
                     colSpan={ACTION_LIST.length + 1}
-                    className="px-4 py-3 text-sm font-semibold text-zinc-200"
+                    className="px-4 py-3 text-sm font-semibold text-[#C5D9EA]"
                   >
                     {GROUP_LABELS[groupName] || groupName}
                   </td>
@@ -627,7 +630,7 @@ function OverrideTable({ title, accent, overrides, onToggle }) {
 
                 {/* Group Modules */}
                 {modules.map((module) => (
-                  <tr key={module.key} className="hover:bg-zinc-800/30">
+                  <tr key={module.key} className="hover:bg-blue-400/[0.04]">
                     <td className="px-4 py-3">{module.label}</td>
 
                     {ACTION_LIST.map((action) => {
@@ -639,7 +642,7 @@ function OverrideTable({ title, accent, overrides, onToggle }) {
                             type="checkbox"
                             checked={checked}
                             onChange={() => onToggle(module.key, action)}
-                            className="w-4 h-4 cursor-pointer accent-blue-600"
+                            className="w-4 h-4 cursor-pointer accent-[#3B9EFF]"
                           />
                         </td>
                       );

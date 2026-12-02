@@ -298,10 +298,10 @@ function EvaluationList({ evaluations = [], onSelect, search, setSearch }) {
                                         : <div
                                             className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl text-sm font-bold"
                                             style={{
-                                                backgroundColor: getAvatarData(item?.employeeId?.name).color
+                                                backgroundColor: getAvatarData(item?.employeeId?.name || "").color
                                             }}
                                         >
-                                            {getAvatarData(item?.employeeId?.name).initials}
+                                            {getAvatarData(item?.employeeId?.name || "").initials}
                                         </div>
                                 }
                                 <div className="min-w-0">

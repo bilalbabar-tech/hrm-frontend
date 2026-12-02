@@ -599,11 +599,11 @@ function ManagerDashboard({ team, onEvaluate }) {
                       : <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#3B9EFF]/20 text-sm font-bold"
                         style={{
                           backgroundColor: getAvatarData(
-                            employee?.name
+                            employee?.name || ""
                           ).color
                         }}
                       >
-                        {getAvatarData(employee.name).initials}
+                        {getAvatarData(employee.name || "").initials}
                       </div>
                   }
                   <div className="min-w-0">

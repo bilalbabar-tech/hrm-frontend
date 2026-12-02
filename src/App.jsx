@@ -9,6 +9,7 @@ import { logout, setUser, endSplashLoading, login } from "./redux/slices/authSli
 import { LucideLoader } from "lucide-react";
 import pasl from "./assets/pasl-logo.png";
 import bns from "./assets/bns-logo.png";
+import ScrollToTop from "./components/ScrollToTop";
 
 function BrandLogo({ src, alt, className = "" }) {
   return (
@@ -71,6 +72,7 @@ const root = () => {
 
   return (
     <>
+      <ScrollToTop />
       {isAuthenticated && splashLoading ? (
         <div
           className="h-screen flex items-center justify-center gap-4 bg-[#020a14] shadow-[0_0_0_6px_rgba(59,158,255,0.06),0_12px_36px_rgba(0,20,50,0.5)]"

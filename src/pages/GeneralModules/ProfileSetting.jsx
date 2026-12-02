@@ -233,7 +233,7 @@ const Settings = () => {
                                 />
                             ) : (
                                 <div className="flex h-full w-full items-center justify-center rounded-full bg-[#0A2035] text-3xl font-bold tracking-wider text-[#79C8F0]">
-                                    {getAvatarData(profileData?.name).initials}
+                                    {getAvatarData(profileData?.name || "").initials}
                                 </div>
                             )}
 

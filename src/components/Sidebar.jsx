@@ -78,6 +78,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
   const location = useLocation();
   const dispatch = useDispatch();
   const navigate = useNavigate();
+  const [companyLogo, setCompanyLogo] = useState(null);
   const [permission, setPermissions] = useState(permissions); // null = abhi load ho raha hai
   const [openSections, setOpenSections] = useState({
     Sales: true,
@@ -150,9 +151,20 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
     };
   }, []);
 
+  useEffect(() => {
+    if (user?.employeeId?.empPrefix) {
+      if (user?.employeeId?.empPrefix.startsWith('PASL')) {
+        setCompanyLogo('pasl')
+      } else {
+        setCompanyLogo('bns')
+      }
+    }
+
+  }, [user])
+
   // console.log("this is visibleSections", visibleSections)
   // console.log("this is permissions", permissions)
-  console.log("this is splashLoading", splashLoading)
+  // console.log("this is splashLoading", splashLoading)
 
   return (
     <>
@@ -178,19 +190,21 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
         <div className="h-full flex flex-col">
           {/* Logo Header */}
           <div className="relative h-14 border-b border-sky-300/10 flex items-center mx-3 mb-4 overflow-hidden bg-gradient-to-r from-sky-400/[0.04] via-transparent to-blue-400/[0.03]">
-            <img
-              src={pasl}
-              alt="DevCRM Logo"
-              className={`
-                absolute h-10 w-full object-contain
+            {companyLogo ?
+              <img
+                src={companyLogo === "pasl" ? pasl : bns }
+                alt="DevCRM Logo"
+                className={`
+                absolute w-full object-contain ${companyLogo === 'bns' ? 'h-24' : 'h-10'}
                 transition-all duration-300 ease-in-out
                 ${sidebarOpen
-                  ? "opacity-100 scale-100 translate-x-0"
-                  : "opacity-0 scale-90 -translate-x-3 pointer-events-none"
-                }
+                    ? "opacity-100 scale-100 translate-x-0"
+                    : "opacity-0 scale-90 -translate-x-3 pointer-events-none"
+                  }
               `}
-            />
-
+              />
+              : null
+            }
             <img
               src={pasl}
               alt="DevCRM Logo"
@@ -391,7 +405,7 @@ export default function Sidebar({ sidebarOpen, setSidebarOpen }) {
               {
                 sidebarOpen && (
                   <div className="w-12 h-12 rounded-full border border-sky-300/20 bg-gradient-to-br from-sky-400/30 via-blue-600/30 to-blue-950 flex items-center justify-center text-lg font-semibold text-sky-50 shadow-[0_0_20px_rgba(14,116,220,0.16)]">
-                    {user ? getAvatarData(user?.employeeId?.name).initials : ""}
+                    {user ? getAvatarData(user?.employeeId?.name || "").initials : ""}
                   </div>
                 )
               }

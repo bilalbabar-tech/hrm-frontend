@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useLayoutEffect, useRef } from "react";
 import { Link, Navigate, Route, Routes, useLocation } from "react-router-dom";
 import Sidebar from "../../components/Sidebar";
 import Dashboard from "../../pages/Dashboard";
@@ -42,6 +42,32 @@ export const DashboardLayout = () => {
                 .pop()
                 ?.replace(/[-_]/g, " ")
                 .replace(/\b\w/g, (letter) => letter.toUpperCase()) || "Dashboard";
+
+    useEffect(() => {
+        const mainContainer = document.querySelector(
+            "[data-main-scroll]"
+        );
+
+        if (mainContainer) {
+            mainContainer.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: "instant",
+            });
+        }
+    }, [location.pathname]);
+
+    const mainRef = useRef(null);
+
+    useLayoutEffect(() => {
+        if (mainRef.current) {
+            mainRef.current.scrollTo({
+                top: 0,
+                left: 0,
+                behavior: "instant",
+            });
+        }
+    }, [location.pathname]);
 
     return (
         <div className="relative flex h-screen overflow-hidden bg-[#020a14] font-['Inter',system-ui,sans-serif] text-[#f0f7ff]">
@@ -123,9 +149,9 @@ export const DashboardLayout = () => {
                                         : <>
                                             <div
                                                 className="flex h-9 w-9 items-center justify-center rounded-xl text-sm font-bold shadow-[0_0_24px_rgba(14,116,220,0.18)]"
-                                                style={{ background: getAvatarData(user?.employeeId?.name).color }}
+                                                style={{ background: getAvatarData(user?.employeeId?.name || "").color }}
                                             >
-                                                {user ? getAvatarData(user?.employeeId?.name).initials : ""}
+                                                {user ? getAvatarData(user?.employeeId?.name || "").initials : ""}
                                             </div>
                                             <div className="hidden sm:block">
                                                 <p className="text-sm font-medium leading-4 text-slate-100 capitalize">{user?.employeeId?.name}</p>
@@ -138,7 +164,7 @@ export const DashboardLayout = () => {
                     </header>
 
                     {/* Main content */}
-                    <main className="relative flex-1 overflow-auto p-4 sm:p-6 lg:p-8 custom-sidebar-scroll">
+                    <main className="relative flex-1 overflow-auto p-4 sm:p-6 lg:p-8 custom-sidebar-scroll" data-main-scroll ref={mainRef}>
                         <div className="pointer-events-none absolute inset-x-6 top-0 h-px bg-gradient-to-r from-transparent via-sky-400/10 to-transparent" />
                         <div className="relative mx-auto min-h-full w-full max-w-[1800px]">
                             <Routes>

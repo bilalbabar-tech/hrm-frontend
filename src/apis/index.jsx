@@ -5,6 +5,7 @@ import createManagerApi from "./endpoints/managerApi.js";
 import createRoleApi from "./endpoints/roleApi.js";
 import createUserPermissionApi from "./endpoints/userPermissionApi.js";
 import companiesApi from "./endpoints/companiesApi.js"
+import payrollApi from "./endpoints/payrollApi.js"
 import { baseURL as baseUrl } from "../constant/index.jsx";
 // import { toast } from "react-toastify";
 
@@ -90,6 +91,7 @@ const createBackendServer = (baseURL) => {
     ...createRoleApi(api),
     ...createUserPermissionApi(api),
     ...companiesApi(api),
+    ...payrollApi(api),
     sendFormData,
   };
 };

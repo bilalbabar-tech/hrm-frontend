@@ -107,7 +107,7 @@ const SectionSkeleton = ({ rows = 3, titleWidth = "w-48" }) => (
 const ListSkeleton = () => (
     <div className="space-y-6">
         {/* Page Header */}
-        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
+        {/* <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center">
             <div className="space-y-3">
                 <Skeleton className="h-3 w-32" />
                 <Skeleton className="h-8 w-72 max-w-full" />
@@ -118,14 +118,14 @@ const ListSkeleton = () => (
                 <CalendarDays size={16} className="text-[#3B9EFF]" />
                 <Skeleton className="h-3 w-40" />
             </div>
-        </div>
+        </div> */}
 
         {/* Statistics */}
-        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+        {/* <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
             {Array.from({ length: 4 }).map((_, index) => (
                 <SkeletonStat key={index} />
             ))}
-        </div>
+        </div> */}
 
         {/* Evaluation List */}
         <div className="overflow-hidden rounded-2xl border border-sky-400/15 bg-gradient-to-br from-[#0b2540] via-[#0a1d32] to-[#071629] p-5 shadow-xl shadow-black/10 sm:p-6">
@@ -137,7 +137,7 @@ const ListSkeleton = () => (
                 </div>
             </div>
 
-            <FilterSkeleton />
+            {/* <FilterSkeleton /> */}
 
             <div className="space-y-3">
                 {Array.from({ length: 6 }).map((_, index) => (

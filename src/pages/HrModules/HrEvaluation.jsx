@@ -526,102 +526,100 @@ export default function HrEvaluation({ onApproval, isUpdating = false }) {
                     tone="border-violet-400/20 bg-violet-400/10 text-violet-300"
                 />
             </div>
+            <div className="rounded-2xl border border-[#1b3b5b] bg-gradient-to-br from-[#0b2038] to-[#071629] p-4 sm:p-5">
+                <div className="mb-4">
+                    <h2 className="text-sm font-semibold text-white">Filter Evaluation</h2>
+                    <p className="mt-1 text-xs text-[#7A9BB8]">
+                        Select a performance year and quarter to view your evaluation.
+                    </p>
+                </div>
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                    <div>
+                        <label className="mb-2 block text-xs font-medium text-[#7A9BB8]">
+                            Performance Year
+                        </label>
+                        <select
+                            value={selectedYear}
+                            onChange={(event) => setSelectedYear(Number(event.target.value))}
+                            disabled={false}
+                            className="cursor-pointer w-full rounded-xl border border-[#244663] bg-[#061426] px-3 py-2.5 text-sm text-[#F0F7FF] outline-none focus:border-[#3989B8] disabled:opacity-50"
+                        >
+                            {years.map((year) => (
+                                <option key={year} value={year}>{year}</option>
+                            ))}
+                        </select>
+                    </div>
+                    <div>
+                        <label className="mb-2 block text-xs font-medium text-[#7A9BB8]">
+                            Evaluation Quarter
+                        </label>
+                        <select
+                            value={selectedQuarter}
+                            onChange={(event) => setSelectedQuarter(Number(event.target.value))}
+                            disabled={isfetchingMyEvaluation}
+                            className="cursor-pointer w-full rounded-xl border border-[#244663] bg-[#061426] px-3 py-2.5 text-sm text-[#F0F7FF] outline-none focus:border-[#3989B8]"
+                        >
+                            {/* <option value={1}>Q1 — January to March</option>
+                                        <option value={2}>Q2 — April to June</option>
+                                        <option value={3}>Q3 — July to September</option> */}
+                            <option value={4}>Q4 — October to December</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label className="mb-2 block text-xs font-medium text-[#7A9BB8]">
+                            Company
+                        </label>
+                        <CustomSelect
+                            value={company}
+                            disabled={false}
+                            loading={isLoadingCompanies}
+                            placeholder="Select Company"
+                            onChange={(companyId) => {
+                                if (companyId) {
+                                    fetchAllStationByCompany(companyId);
+                                }
+                                setCompany(companyId);
+                                setStations([]);
+                            }}
+                            options={companies.map((company) => ({
+                                value: company._id,
+                                label: `${company.name} - ${company.code}`,
+                            }))}
+                        />
+                    </div>
+                    <div>
+                        <label className="mb-2 block text-xs font-medium text-[#7A9BB8]">
+                            Station
+                        </label>
+                        <CustomSelect
+                            value={station}
+                            disabled={false}
+                            loading={isLoadingStations}
+                            placeholder="Select Station"
+                            onChange={(stationId) => {
+                                setStation(stationId);
+                            }}
+                            options={stations.map((station) => ({ value: station._id, label: station.name }))}
+                        />
+                    </div>
+                </div>
+                <div className="flex items-center justify-center mt-5">
+                    <button
+                        // type="submit"
+                        className="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-blue-400/30 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-950/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+                        onClick={() => setSubmit(submit + 1)}
+                        disabled={isfetchingMyEvaluation}
+                    >
+                        <Filter size={16} />
+                        Apply Filters
+                    </button>
+                </div>
+            </div>
             {!selectedEvaluation && (
                 isfetchingMyEvaluation ? (
                     <HrEvaluationSkeleton view="list" />
                 ) : (
                     <>
-                        <div className="rounded-2xl border border-[#1b3b5b] bg-gradient-to-br from-[#0b2038] to-[#071629] p-4 sm:p-5">
-                            <div className="mb-4">
-                                <h2 className="text-sm font-semibold text-white">Filter Evaluation</h2>
-                                <p className="mt-1 text-xs text-[#7A9BB8]">
-                                    Select a performance year and quarter to view your evaluation.
-                                </p>
-                            </div>
-                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
-                                <div>
-                                    <label className="mb-2 block text-xs font-medium text-[#7A9BB8]">
-                                        Performance Year
-                                    </label>
-                                    <select
-                                        value={selectedYear}
-                                        onChange={(event) => setSelectedYear(Number(event.target.value))}
-                                        disabled={false}
-                                        className="cursor-pointer w-full rounded-xl border border-[#244663] bg-[#061426] px-3 py-2.5 text-sm text-[#F0F7FF] outline-none focus:border-[#3989B8] disabled:opacity-50"
-                                    >
-                                        {years.map((year) => (
-                                            <option key={year} value={year}>{year}</option>
-                                        ))}
-                                    </select>
-                                </div>
-                                <div>
-                                    <label className="mb-2 block text-xs font-medium text-[#7A9BB8]">
-                                        Evaluation Quarter
-                                    </label>
-                                    <select
-                                        value={selectedQuarter}
-                                        onChange={(event) => setSelectedQuarter(Number(event.target.value))}
-                                        disabled={isfetchingMyEvaluation}
-                                        className="cursor-pointer w-full rounded-xl border border-[#244663] bg-[#061426] px-3 py-2.5 text-sm text-[#F0F7FF] outline-none focus:border-[#3989B8]"
-                                    >
-                                        {/* <option value={1}>Q1 — January to March</option>
-                                        <option value={2}>Q2 — April to June</option>
-                                        <option value={3}>Q3 — July to September</option> */}
-                                        <option value={4}>Q4 — October to December</option>
-                                    </select>
-                                </div>
-                                <div>
-                                    <label className="mb-2 block text-xs font-medium text-[#7A9BB8]">
-                                        Company
-                                    </label>
-                                    <CustomSelect
-                                        value={company}
-                                        disabled={false}
-                                        loading={isLoadingCompanies}
-                                        placeholder="Select Company"
-                                        onChange={(companyId) => {
-                                            if (companyId) {
-                                                fetchAllStationByCompany(companyId);
-                                            }
-                                            setCompany(companyId);
-                                            setStations([]);
-                                        }}
-                                        options={companies.map((company) => ({
-                                            value: company._id,
-                                            label: `${company.name} - ${company.code}`,
-                                        }))}
-                                    />
-                                </div>
-                                <div>
-                                    <label className="mb-2 block text-xs font-medium text-[#7A9BB8]">
-                                        Station
-                                    </label>
-                                    <CustomSelect
-                                        value={station}
-                                        disabled={false}
-                                        loading={isLoadingStations}
-                                        placeholder="Select Station"
-                                        onChange={(stationId) => {
-                                            setStation(stationId);
-                                        }}
-                                        options={stations.map((station) => ({ value: station._id, label: station.name }))}
-                                    />
-                                </div>
-
-                            </div>
-                            <div className="flex items-center justify-center mt-5">
-                                <button
-                                    type="submit"
-                                    className="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-blue-400/30 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-950/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
-                                    onClick={() => setSubmit(submit + 1)}
-                                    disabled={isfetchingMyEvaluation}
-                                >
-                                    <Filter size={16} />
-                                    Apply Filters
-                                </button>
-                            </div>
-                        </div>
-
                         <EvaluationList
                             evaluations={submitted}
                             onSelect={setSelectedEvaluation}

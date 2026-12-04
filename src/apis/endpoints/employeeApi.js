@@ -11,7 +11,7 @@ const createEmployeeApi = (api) => {
   const evaluationForm = async (body) => api.post(`/api/employee/add-evaluation`, body);
   const myEvaluation = async (employeeId, selectedYear, selectedQuarter) => api.get(`/api/employee/my-evaluation/${employeeId}?year=${selectedYear}&quarter=${selectedQuarter}`);
   const myEvaluationUpdate = async (payload) => api.put(`/api/employee/my-evaluation-update`, payload);
-  const allEvaluation = async () => api.get(`/api/employee/all-evaluation`);
+  const allEvaluation = async (selectedYear, selectedQuarter, company, station) => api.get(`/api/employee/all-evaluation?year=${selectedYear}&quarter=${selectedQuarter}&company=${company}&station=${station}`);
   const finalEvaluationUpdate = async (body) => api.put(`/api/employee/final-evaluation`, body);
   const uploadDocuments = async ({ employeeId, formData }) => {
     if (!employeeId) {

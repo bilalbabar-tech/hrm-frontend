@@ -229,7 +229,7 @@ function EvaluationFormFields({ employee, evaluatorId, onBack, onSubmit, onLoadi
               value={evaluation.year}
               onChange={(e) => update("year", Number(e.target.value))}
             >
-              {[2025, 2026, 2027, 2028].map((year) => (
+              {[2026].map((year) => (
                 <option key={year} value={year}>{year}</option>
               ))}
             </SelectInput>
@@ -240,9 +240,9 @@ function EvaluationFormFields({ employee, evaluatorId, onBack, onSubmit, onLoadi
               value={evaluation.quarter}
               onChange={(e) => update("quarter", Number(e.target.value))}
             >
-              <option value={1}>Q1 (Jan – Mar)</option>
+              {/* <option value={1}>Q1 (Jan – Mar)</option>
               <option value={2}>Q2 (Apr – Jun)</option>
-              <option value={3}>Q3 (Jul – Sep)</option>
+              <option value={3}>Q3 (Jul – Sep)</option> */}
               <option value={4}>Q4 (Oct – Dec)</option>
             </SelectInput>
           </div>
@@ -681,8 +681,8 @@ export default function EvaluationForm() {
     mutationFn: (body) => apis.evaluationForm(body),
     onError: (error) => {
       toast.error(error);
-      setSelectedEmployee(null);
-      fetchEmployeeByManager();
+      // setSelectedEmployee(null);
+      // fetchEmployeeByManager();
     },
     onSuccess: ({ data }) => {
       toast.success(data.data.message);

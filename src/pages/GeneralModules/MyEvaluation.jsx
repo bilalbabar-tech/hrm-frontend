@@ -386,7 +386,7 @@ export default function MyEvaluation() {
     },
     onSuccess: () => {
       fetchMyEvaluation();
-      toast.success("Your Self-Evaluation is submitted.");
+      toast.success("You have successfully submitted your self-evaluation review.");
     },
   });
 

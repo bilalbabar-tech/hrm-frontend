@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useState, useRef } from "react";
-import { Award, BriefcaseBusiness, CalendarDays, CheckCircle2, ChevronLeft, ClipboardCheck, Clock3, FileText, MessageSquareText, Percent, Search, ShieldCheck, Star, UserRound, Users, XCircle } from "lucide-react";
+import { Award, BriefcaseBusiness, CalendarDays, CheckCircle2, ChevronLeft, ClipboardCheck, Clock3, FileText, Filter, MessageSquareText, Percent, Save, Search, ShieldCheck, Star, UserRound, Users, XCircle } from "lucide-react";
 import SectionCardHeader from "../../components/SectionCardHeader";
 import MiniStat from "../../components/MiniStat";
 import DetailItem from "../../components/DetailItem";
@@ -110,7 +110,7 @@ const CustomSelect = ({
                 aria-haspopup="listbox"
                 aria-expanded={isOpen}
                 onClick={() => setIsOpen((open) => !open)}
-                className="cursor-pointer flex w-full items-center justify-between rounded-2xl border border-blue-400/20 bg-[#061426] px-4 py-3 text-left text-[#F0F7FF] shadow-inner shadow-black/20 transition-colors duration-150 hover:border-blue-400/40 focus:border-[#3B9EFF]/70 focus:outline-none focus:ring-2 focus:ring-[#3B9EFF]/15 disabled:cursor-not-allowed disabled:opacity-50"
+                className="cursor-pointer flex w-full text-sm items-center justify-between rounded-xl border border-blue-400/20 bg-[#061426] px-4 py-2 text-left text-[#F0F7FF] shadow-inner shadow-black/20 transition-colors duration-150 hover:border-blue-400/40 focus:border-[#3B9EFF]/70 focus:outline-none focus:ring-2 focus:ring-[#3B9EFF]/15 disabled:cursor-not-allowed disabled:opacity-50"
             >
                 <span className={selectedOption ? "truncate" : "truncate text-[#7A9BB8]"}>
                     {loading ? "Loading..." : selectedOption?.label || placeholder}
@@ -155,137 +155,13 @@ const CustomSelect = ({
 };
 
 export const defaultEmployee = {
-    name: "",
     company: "",
     station: "",
 };
 
-function EvaluationList({ evaluations = [], onSelect, search, setSearch }) {
-    const [companies, setCompanies] = useState([]);
-    const [stations, setStations] = useState([]);
-
-    const { mutate: fetchAllCompanies, isPending: isLoadingCompanies } = useMutation({
-        mutationFn: () => apis.getCompanies(),
-        onError: (error) => {
-            console.error("error-fetch-companies", error);
-        },
-        onSuccess: (response) => {
-            setCompanies(getResponseData(response));
-        },
-    });
-
-    const { mutate: fetchAllStationByCompany, isPending: isLoadingStations } = useMutation({
-        mutationFn: (value) => apis.getStationsByCompanyId(value),
-        onError: (error) => {
-            console.error("error-fetch-stations", error);
-        },
-        onSuccess: (response) => {
-            setStations(getResponseData(response));
-        },
-    });
-
-    useEffect(() => {
-        fetchAllCompanies();
-        // fetchAllRoles();
-    }, [fetchAllCompanies]);
-
-    const handleSubmit = (
-        values
-    ) => {
-        const employeeId = values._id
-        submitEmployeeHandler(
-            values,
-            isEditMode,
-            employeeId
-        );
-    };
-
+function EvaluationList({ evaluations = [], onSelect }) {
     return (
         <SectionCardHeader icon={ClipboardCheck} title="Submitted Evaluations" subtitle="Review quarterly performance evaluations submitted by managers." section="hrEvaluationList">
-            {/* <div className="mb-4 grid grid-cols-1 gap-3 md:grid-cols-3"> */}
-            {/* Start */}
-                {/* <Formik
-                    initialValues={defaultEmployee}
-                    validationSchema={{}}
-                    enableReinitialize
-                    onSubmit={handleSubmit}
-                >
-                    {({
-                        values,
-                        setFieldValue,
-                    }) => {
-                        return (
-                            <Form
-                                className="space-y-6"
-                                encType="multipart/form-data"
-                            >
-                                <div className="grid grid-cols-3 gap-4 pb-5">
-                                    <div>
-                                        <label className="mb-2 block text-sm font-medium text-[#B8D4F0]">
-                                            Company
-                                        </label>
-                                        <CustomSelect
-                                            value={values.company}
-                                            disabled={isLoadingCompanies}
-                                            loading={isLoadingCompanies}
-                                            placeholder="Select Company"
-                                            onChange={(companyId) => {
-                                                setFieldValue("company", companyId);
-                                                setFieldValue("station", "");
-                                                setFieldValue("department", "");
-                                                setFieldValue("managerId", "");
-                                                setStations([]);
-                                                // setDepartments([]);
-                                                // setManagers([]);
-                                                if (companyId) fetchAllStationByCompany(companyId);
-                                            }}
-                                            options={companies.map((company) => ({
-                                                value: company._id,
-                                                label: `${company.name} - ${company.code}`,
-                                            }))}
-                                        />
-                                        <FormFieldError name="company" />
-                                    </div>
-                                    <div>
-                                        <label className="mb-2 block text-sm font-medium text-[#B8D4F0]">
-                                            Station
-                                        </label>
-                                        <CustomSelect
-                                            value={values.station}
-                                            disabled={!values.company || isLoadingStations}
-                                            loading={isLoadingStations}
-                                            placeholder="Select Station"
-                                            onChange={(stationId) => {
-                                                setFieldValue("station", stationId);
-                                                setFieldValue("department", "");
-                                                setFieldValue("managerId", "");
-                                                setDepartments([]);
-                                                setManagers([]);
-                                                if (stationId) fetchAllDepartByStation(stationId);
-                                            }}
-                                            options={stations.map((station) => ({ value: station._id, label: station.name }))}
-                                        />
-                                        <FormFieldError name="station" />
-                                    </div>
-                                </div>
-                            </Form>
-                        )
-                    }
-                    }
-                </Formik> */}
-            {/* End */}
-
-            {/* <div className="relative">
-                    <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-[#6689A5]" />
-                    <input value={search} onChange={(e) => setSearch(e.target.value)} placeholder="Search employee or manager..." className="w-full rounded-xl border border-[#244663] bg-[#061426]/80 py-2.5 pl-9 pr-3 text-sm text-[#F0F7FF] outline-none placeholder:text-slate-600 focus:border-[#3989B8]" />
-                </div>
-                <select value={''} onChange={(e) => console.log(1)} className="w-full rounded-xl border border-[#244663] bg-[#061426] px-3 py-2.5 text-sm text-[#F0F7FF] outline-none">
-                    <option value="All">Companies</option>{[].map((item) => <option key={item}>{item}</option>)}
-                </select>
-                <select value={''} onChange={(e) => console.log(1)} className="w-full rounded-xl border border-[#244663] bg-[#061426] px-3 py-2.5 text-sm text-[#F0F7FF] outline-none">
-                    <option value="All">Stations</option>{[].map((item) => <option key={item}>{item}</option>)}
-                </select> */}
-            {/* </div> */}
             <div className="space-y-3">
                 {evaluations.map((item) => {
                     const average = item.overallRating || averageRating(item.ratings);
@@ -317,7 +193,6 @@ function EvaluationList({ evaluations = [], onSelect, search, setSearch }) {
                                 </div>
                                 <StatusBadge status={item.approval?.status || "pending"} />
                             </div>
-                            {/* <div>{formatDate1('2026-09-30T19:00:00.000Z')}</div> */}
                         </button>
                     );
                 })}
@@ -350,7 +225,6 @@ function EvaluationReview({ evaluation, onBack, onApproval, isUpdating }) {
     return (
         <div className="space-y-5">
             <div className="flex flex-wrap items-center justify-between gap-3"><Button variant="ghost" onClick={onBack}><ChevronLeft size={16} /> Back to Evaluations</Button><StatusBadge status={status} /></div>
-            {/* <Card className="p-4 sm:p-6"> */}
             <SectionCardHeader icon={FileText} title="Evaluation Overview" subtitle="Employee information and quarterly evaluation details." section="hrEvaluationOverview">
                 <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-3">
                     <DetailItem label="Employee" value={employee.name} icon={UserRound} />
@@ -366,9 +240,7 @@ function EvaluationReview({ evaluation, onBack, onApproval, isUpdating }) {
                     <DetailItem label="Employee Response" value={response.remarks ? "Submitted" : "Awaiting response"} icon={MessageSquareText} />
                 </div>
             </SectionCardHeader>
-            {/* </Card> */}
 
-            {/* <Card className="p-4 sm:p-6"> */}
             <SectionCardHeader icon={ClipboardCheck} title="Performance Ratings" subtitle="Review each performance factor and the manager's comments." section="hrPerformanceRatings">
                 <div className="space-y-3">
                     {(evaluation.ratings || []).map((item, index) => (
@@ -383,27 +255,21 @@ function EvaluationReview({ evaluation, onBack, onApproval, isUpdating }) {
                 </div>
                 <div className="mt-4 rounded-xl border border-[#244663] bg-[#061426]/60 p-4"><p className="text-xs text-white">Calculated average rating</p><p className="mt-1 text-2xl font-bold text-white">{formatAverage(average)} <span className="text-md font-bold text-[#7A9BB8]">/ 5.00</span></p></div>
             </SectionCardHeader>
-            {/* </Card> */}
 
-            {/* <Card className="p-4 sm:p-6"> */}
             <SectionCardHeader icon={MessageSquareText} title="Manager's Evaluation" subtitle="Overall evaluator comments and final notes." section="hrManagerFeedback">
                 <FieldLabel>Evaluator Comments</FieldLabel>
                 <div className="rounded-xl border border-[#244663] bg-[#061426]/60 p-4 text-sm leading-6 text-[#C6D9E8] whitespace-pre-wrap">{evaluation.evaluatorComments || "No evaluator comments provided."}</div>
                 <div className="mt-4"><FieldLabel>Final Notes</FieldLabel><div className="rounded-xl border border-[#244663] bg-[#061426]/60 p-4 text-sm leading-6 text-[#C6D9E8] whitespace-pre-wrap">{evaluation.finalNotes || "No final notes provided."}</div></div>
                 <div className="mt-4 grid grid-cols-1 gap-3 sm:grid-cols-2"><DetailItem label="Overall Assessment" value={evaluation.overallAssessment || "—"} icon={Award} /><DetailItem label="Submitted At" value={formatDate(evaluation.submittedAt)} icon={Clock3} /></div>
             </SectionCardHeader>
-            {/* </Card> */}
 
-            {/* <Card className="p-4 sm:p-6"> */}
             <SectionCardHeader icon={Users} title="Employee Self-Evaluation" subtitle="Review the employee's submitted feedback and responses." section="hrEmployeeResponse">
                 {response.remarks ? <div className="mb-4 flex flex-wrap items-center gap-2 rounded-xl border border-emerald-400/20 bg-emerald-400/[0.07] p-3 text-sm text-emerald-200"><CheckCircle2 size={17} /> Employee self-evaluation has been submitted.<span className="ml-auto text-sm text-[#7A9BB8]">{formatDate(response.respondedAt)}</span></div> : <div className="mb-4 rounded-xl border border-amber-400/20 bg-amber-400/[0.06] p-3 text-sm text-amber-200">Employee self-evaluation has not been submitted yet.</div>}
                 <div className="grid grid-cols-1 gap-3 lg:grid-cols-2">
                     {responseFields.map(([field, label]) => <div key={field} className="rounded-xl border border-[#244663] bg-[#061426]/60 p-4"><p className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#7A9BB8]">{label}</p><p className="mt-2 whitespace-pre-wrap text-sm leading-6 text-[#D5E5F1]">{response[field] || "No response provided."}</p></div>)}
                 </div>
             </SectionCardHeader>
-            {/* </Card> */}
 
-            {/* <Card className="p-4 sm:p-6"> */}
             <SectionCardHeader icon={Percent} title="Salary Increment Recommendation" subtitle="Manager's recommendation for HR/management review. This does not update salary automatically." section="hrSalaryIncrement">
                 <div className="rounded-xl border border-[#244663] bg-[#061426]/60 p-4">
                     <div className="flex flex-wrap items-center justify-between gap-3"><div><p className="text-xs text-[#7A9BB8]">Manager's Recommendation</p><p className="mt-1 text-base font-semibold text-white">{increment.recommended ? "Salary increment recommended" : "No salary increment recommended"}</p></div>
@@ -413,9 +279,7 @@ function EvaluationReview({ evaluation, onBack, onApproval, isUpdating }) {
                     <p className="mt-3 text-xs text-[#7A9BB8]">Any salary change must be handled separately after the required authorization.</p>
                 </div>
             </SectionCardHeader>
-            {/* </Card> */}
 
-            {/* <Card className="p-4 sm:p-6"> */}
             <SectionCardHeader icon={ShieldCheck} title="Approval Decision" subtitle="HR or CEO can approve or reject this evaluation. Add remarks to record the reason for your decision." section="hrApproval">
                 {/* {status !== "pending" &&
                     <div className={cx("mb-4 rounded-xl border p-4", status === "approved" ? "border-emerald-400/20 bg-emerald-400/[0.07]" : "border-rose-400/20 bg-rose-400/[0.07]")}>
@@ -513,7 +377,6 @@ function EvaluationReview({ evaluation, onBack, onApproval, isUpdating }) {
                     </div>
                 </> : <p className="text-xs leading-5 text-[#7A9BB8]">This page displays the recorded decision. A completed decision is not editable from this screen.</p>}
             </SectionCardHeader>
-            {/* </Card> */}
         </div>
     );
 }
@@ -521,7 +384,23 @@ function EvaluationReview({ evaluation, onBack, onApproval, isUpdating }) {
 export default function HrEvaluation({ onApproval, isUpdating = false }) {
     const [evaluations, setEvaluations] = useState([])
     const [selectedEvaluation, setSelectedEvaluation] = useState(null);
-    const [search, setSearch] = useState("");
+    const [companies, setCompanies] = useState([]);
+    const [company, setCompany] = useState('');
+    const [stations, setStations] = useState([]);
+    const [station, setStation] = useState('');
+    const [search, setSearch] = useState({
+        company: "",
+        station: ""
+    });
+    const [submit, setSubmit] = useState(0)
+
+    const [selectedYear, setSelectedYear] = useState(new Date().getFullYear());
+    const [selectedQuarter, setSelectedQuarter] = useState(Math.floor(new Date().getMonth() / 3) + 1);
+
+    const years = Array.from(
+        { length: 1 },
+        (_, index) => new Date().getFullYear() + index
+    );
 
     const submitted = useMemo(() => evaluations.filter((item) => item.status === "submitted"), [evaluations]);
     const pending = submitted.filter((item) => (item.approval?.status || "pending") === "pending").length;
@@ -529,8 +408,28 @@ export default function HrEvaluation({ onApproval, isUpdating = false }) {
     const rejected = submitted.filter((item) => item.approval?.status === "rejected").length;
     const average = submitted.length ? submitted.reduce((sum, item) => sum + Number(item.overallRating || averageRating(item.ratings)), 0) / submitted.length : 0;
 
+    const { mutate: fetchAllCompanies, isPending: isLoadingCompanies } = useMutation({
+        mutationFn: () => apis.getCompanies(),
+        onError: (error) => {
+            console.error("error-fetch-companies", error);
+        },
+        onSuccess: (response) => {
+            setCompanies(getResponseData(response));
+        },
+    });
+
+    const { mutate: fetchAllStationByCompany, isPending: isLoadingStations } = useMutation({
+        mutationFn: (value) => apis.getStationsByCompanyId(value),
+        onError: (error) => {
+            console.error("error-fetch-stations", error);
+        },
+        onSuccess: (response) => {
+            setStations(getResponseData(response));
+        },
+    });
+
     const { mutate: allEvaluation, isPending: isfetchingMyEvaluation } = useMutation({
-        mutationFn: () => apis.allEvaluation(),
+        mutationFn: () => apis.allEvaluation(selectedYear, selectedQuarter, company, station),
         onError: (error) => {
             console.error("this is fetch my evaluation error", error);
         },
@@ -554,7 +453,11 @@ export default function HrEvaluation({ onApproval, isUpdating = false }) {
 
     useEffect(() => {
         allEvaluation();
-    }, [])
+    }, [submit])
+
+    useEffect(() => {
+        fetchAllCompanies();
+    }, [fetchAllCompanies]);
 
     const handleApproval = (id, payload) => {
         const values = {
@@ -573,67 +476,152 @@ export default function HrEvaluation({ onApproval, isUpdating = false }) {
             toast.error("Approval percentage must be a valid number");
             return;
         }
-        
-        updateEvaluationStatus(values)
-
-        // if (typeof onApproval !== "function") {
-        //     console.error("HrEvaluation: pass an onApproval callback to connect the approval API.");
-        //     return;
-        // }
-        // onApproval(id, payload);
+        updateEvaluationStatus(values);
     };
 
     return (
         <div className="min-h-full space-y-6 text-slate-100">
+            <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center" data-aos="fade-down" data-aos-offset="40" data-aos-delay="50" data-aos-duration="700">
+                <div>
+                    <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-sky-400">
+                        <span className="h-1.5 w-1.5 rounded-full bg-sky-400 shadow-[0_0_10px_#3b9eff]" />
+                        HR Management
+                    </div>
+                    <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Performance Evaluations</h1>
+                    <p className="mt-1.5 text-sm text-slate-400">Review manager evaluations, employee feedback, and salary increment recommendations.</p>
+                </div>
+                <div className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#244663] bg-[#0a1e33] px-3.5 py-2.5 text-sm text-slate-300">
+                    <CalendarDays size={16} className="text-sky-400" />
+                    {new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
+                </div>
+            </div>
+
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
+                <MiniStat
+                    title="Submitted Evaluations"
+                    value={submitted.length}
+                    subtitle="Manager-submitted evaluations"
+                    icon={ClipboardCheck}
+                    tone="border-sky-400/20 bg-sky-400/10 text-sky-300"
+                />
+                <MiniStat
+                    title="Pending Approval"
+                    value={pending}
+                    subtitle="Awaiting HR/CEO decision"
+                    icon={Clock3}
+                    tone="border-amber-400/20 bg-amber-400/10 text-amber-300"
+                />
+                <MiniStat
+                    title="Approved"
+                    value={approved}
+                    subtitle="Successfully approved evaluations"
+                    icon={ShieldCheck}
+                    tone="border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
+                />
+                <MiniStat
+                    title="Average Rating"
+                    value={`${formatAverage(average)}/5`}
+                    subtitle={`${rejected} rejected evaluation${rejected === 1 ? "" : "s"}`}
+                    icon={Award}
+                    tone="border-violet-400/20 bg-violet-400/10 text-violet-300"
+                />
+            </div>
             {!selectedEvaluation && (
                 isfetchingMyEvaluation ? (
                     <HrEvaluationSkeleton view="list" />
                 ) : (
                     <>
-                        <div className="flex flex-col justify-between gap-4 sm:flex-row sm:items-center" data-aos="fade-down" data-aos-offset="40" data-aos-delay="50" data-aos-duration="700">
-                            <div>
-                                <div className="mb-2 flex items-center gap-2 text-xs font-medium uppercase tracking-[0.18em] text-sky-400">
-                                    <span className="h-1.5 w-1.5 rounded-full bg-sky-400 shadow-[0_0_10px_#3b9eff]" />
-                                    HR Management
+                        <div className="rounded-2xl border border-[#1b3b5b] bg-gradient-to-br from-[#0b2038] to-[#071629] p-4 sm:p-5">
+                            <div className="mb-4">
+                                <h2 className="text-sm font-semibold text-white">Filter Evaluation</h2>
+                                <p className="mt-1 text-xs text-[#7A9BB8]">
+                                    Select a performance year and quarter to view your evaluation.
+                                </p>
+                            </div>
+                            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+                                <div>
+                                    <label className="mb-2 block text-xs font-medium text-[#7A9BB8]">
+                                        Performance Year
+                                    </label>
+                                    <select
+                                        value={selectedYear}
+                                        onChange={(event) => setSelectedYear(Number(event.target.value))}
+                                        disabled={false}
+                                        className="cursor-pointer w-full rounded-xl border border-[#244663] bg-[#061426] px-3 py-2.5 text-sm text-[#F0F7FF] outline-none focus:border-[#3989B8] disabled:opacity-50"
+                                    >
+                                        {years.map((year) => (
+                                            <option key={year} value={year}>{year}</option>
+                                        ))}
+                                    </select>
                                 </div>
-                                <h1 className="text-2xl font-semibold tracking-tight text-white sm:text-3xl">Performance Evaluations</h1>
-                                <p className="mt-1.5 text-sm text-slate-400">Review manager evaluations, employee feedback, and salary increment recommendations.</p>
+                                <div>
+                                    <label className="mb-2 block text-xs font-medium text-[#7A9BB8]">
+                                        Evaluation Quarter
+                                    </label>
+                                    <select
+                                        value={selectedQuarter}
+                                        onChange={(event) => setSelectedQuarter(Number(event.target.value))}
+                                        disabled={isfetchingMyEvaluation}
+                                        className="cursor-pointer w-full rounded-xl border border-[#244663] bg-[#061426] px-3 py-2.5 text-sm text-[#F0F7FF] outline-none focus:border-[#3989B8]"
+                                    >
+                                        {/* <option value={1}>Q1 — January to March</option>
+                                        <option value={2}>Q2 — April to June</option>
+                                        <option value={3}>Q3 — July to September</option> */}
+                                        <option value={4}>Q4 — October to December</option>
+                                    </select>
+                                </div>
+                                <div>
+                                    <label className="mb-2 block text-xs font-medium text-[#7A9BB8]">
+                                        Company
+                                    </label>
+                                    <CustomSelect
+                                        value={company}
+                                        disabled={false}
+                                        loading={isLoadingCompanies}
+                                        placeholder="Select Company"
+                                        onChange={(companyId) => {
+                                            if (companyId) {
+                                                fetchAllStationByCompany(companyId);
+                                            }
+                                            setCompany(companyId);
+                                            setStations([]);
+                                        }}
+                                        options={companies.map((company) => ({
+                                            value: company._id,
+                                            label: `${company.name} - ${company.code}`,
+                                        }))}
+                                    />
+                                </div>
+                                <div>
+                                    <label className="mb-2 block text-xs font-medium text-[#7A9BB8]">
+                                        Station
+                                    </label>
+                                    <CustomSelect
+                                        value={station}
+                                        disabled={false}
+                                        loading={isLoadingStations}
+                                        placeholder="Select Station"
+                                        onChange={(stationId) => {
+                                            setStation(stationId);
+                                        }}
+                                        options={stations.map((station) => ({ value: station._id, label: station.name }))}
+                                    />
+                                </div>
+
                             </div>
-                            <div className="inline-flex w-fit items-center gap-2 rounded-xl border border-[#244663] bg-[#0a1e33] px-3.5 py-2.5 text-sm text-slate-300">
-                                <CalendarDays size={16} className="text-sky-400" />
-                                {new Date().toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric", year: "numeric" })}
+                            <div className="flex items-center justify-center mt-5">
+                                <button
+                                    type="submit"
+                                    className="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-blue-400/30 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-950/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+                                    onClick={() => setSubmit(submit + 1)}
+                                    disabled={isfetchingMyEvaluation}
+                                >
+                                    <Filter size={16} />
+                                    Apply Filters
+                                </button>
                             </div>
                         </div>
-                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 xl:grid-cols-4">
-                            <MiniStat
-                                title="Submitted Evaluations"
-                                value={submitted.length}
-                                subtitle="Manager-submitted evaluations"
-                                icon={ClipboardCheck}
-                                tone="border-sky-400/20 bg-sky-400/10 text-sky-300"
-                            />
-                            <MiniStat
-                                title="Pending Approval"
-                                value={pending}
-                                subtitle="Awaiting HR/CEO decision"
-                                icon={Clock3}
-                                tone="border-amber-400/20 bg-amber-400/10 text-amber-300"
-                            />
-                            <MiniStat
-                                title="Approved"
-                                value={approved}
-                                subtitle="Successfully approved evaluations"
-                                icon={ShieldCheck}
-                                tone="border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
-                            />
-                            <MiniStat
-                                title="Average Rating"
-                                value={`${formatAverage(average)}/5`}
-                                subtitle={`${rejected} rejected evaluation${rejected === 1 ? "" : "s"}`}
-                                icon={Award}
-                                tone="border-violet-400/20 bg-violet-400/10 text-violet-300"
-                            />
-                        </div>
+
                         <EvaluationList
                             evaluations={submitted}
                             onSelect={setSelectedEvaluation}

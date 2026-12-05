@@ -73,6 +73,7 @@ const MyProfile = ({ employee = {}, onBack = () => window.history.back() }) => {
                     "temporaryAddress",
                     "permanentAddress",
                     "workingStatus",
+                    "profilePhotoUrl",
                     "status"
                 ],
                 populate: {
@@ -162,15 +163,15 @@ const MyProfile = ({ employee = {}, onBack = () => window.history.back() }) => {
                     <div className="relative flex flex-col justify-between gap-5 md:flex-row md:items-center">
                         <div className="flex min-w-0 items-center gap-4">
                             {
-                                user?.employeeId?.profilePhotoUrl && user?.employeeId?.profilePhotoUrl.url != "" ?
-                                    <img src={user?.employeeId?.profilePhotoUrl?.url} className="rounded-xl h-24 w-24" />
+                                profileData?.profilePhotoUrl && profileData?.profilePhotoUrl.url != "" ?
+                                    <img src={profileData?.profilePhotoUrl?.url} className="rounded-xl h-24 w-24" />
                                     : <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl text-xl font-bold text-white shadow-lg shadow-black/20 sm:h-[76px] sm:w-[76px]" style={{ background: getAvatarData(profileData?.name || "").color }}>
                                         {getAvatarData(profileData?.name || "").initials}
                                     </div>
                             }
                             <div className="min-w-0">
                                 <div className="flex flex-wrap items-center gap-2">
-                                    <h1 className="text-xl font-bold tracking-tight text-white sm:text-2xl">
+                                    <h1 className="capitalize text-xl font-bold tracking-tight text-white sm:text-2xl">
                                         {profileData?.name}
                                     </h1>
                                     <StatusPill status={profileData?.status} />

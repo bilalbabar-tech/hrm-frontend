@@ -191,9 +191,9 @@ const AddEditForm = ({
         ? {
             ...defaultEmployee,
             ...currentEmployee,
-            managerId: getId(
-                currentEmployee?.employeeProfile?.managerId ??
-                currentEmployee?.managerId
+            manager: getId(
+                currentEmployee?.employeeProfile?.manager ??
+                currentEmployee?.manager
             ),
             company: getId(currentEmployee?.company),
             station: getId(currentEmployee?.station),
@@ -285,6 +285,7 @@ const AddEditForm = ({
                                     type="text"
                                     placeholder="eg: 4XXXXXXXXXXXX"
                                     disabled={
+                                        isEditMode ||
                                         isViewMode
                                     }
                                     className="w-full rounded-2xl border border-blue-400/20 bg-[#061426] px-4 py-3 text-[#F0F7FF] placeholder:text-[#7A9BB8] shadow-inner shadow-black/20 transition-all duration-200 focus:border-[#3B9EFF]/70 focus:outline-none focus:ring-2 focus:ring-[#3B9EFF]/15 disabled:cursor-not-allowed disabled:opacity-50"
@@ -430,7 +431,7 @@ const AddEditForm = ({
                                         setFieldValue("company", companyId);
                                         setFieldValue("station", "");
                                         setFieldValue("department", "");
-                                        setFieldValue("managerId", "");
+                                        setFieldValue("manager", "");
                                         setStations([]);
                                         setDepartments([]);
                                         setManagers([]);
@@ -455,7 +456,7 @@ const AddEditForm = ({
                                     onChange={(stationId) => {
                                         setFieldValue("station", stationId);
                                         setFieldValue("department", "");
-                                        setFieldValue("managerId", "");
+                                        setFieldValue("manager", "");
                                         setDepartments([]);
                                         setManagers([]);
                                         if (stationId) fetchAllDepartByStation(stationId);
@@ -475,7 +476,7 @@ const AddEditForm = ({
                                     placeholder="Select Department"
                                     onChange={(departmentId) => {
                                         setFieldValue("department", departmentId);
-                                        setFieldValue("managerId", "");
+                                        setFieldValue("manager", "");
                                         setManagers([]);
                                         if (values.station && departmentId) {
                                             fetchAllManagers({ stId: values.station, deptId: departmentId });
@@ -490,17 +491,17 @@ const AddEditForm = ({
                                     Managers
                                 </label>
                                 <CustomSelect
-                                    value={values.managerId}
+                                    value={values.manager}
                                     disabled={isViewMode || !values.station || !values.department || isLoadingManagers}
                                     loading={isLoadingManagers}
                                     placeholder="Select Manager"
-                                    onChange={(managerId) => setFieldValue("managerId", managerId)}
+                                    onChange={(manager) => setFieldValue("manager", manager)}
                                     options={managers.map((manager) => ({
                                         value: manager._id,
                                         label: `${manager.name} - ${manager?.role?.name || ""}`,
                                     }))}
                                 />
-                                <FormFieldError name="managerId" />
+                                <FormFieldError name="manager" />
                             </div>
                             <div>
                                 <label className="mb-2 block text-sm font-medium text-[#B8D4F0]">

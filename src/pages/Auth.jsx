@@ -451,7 +451,7 @@ export default function Auth() {
 
         <footer className="mt-5 text-center text-xs text-[#7a9bb8]">
           Need assistance? Contact{" "}
-          <a href="mailto:itsupport@example.com" className="font-medium text-[#4dabf7] transition hover:text-[#c5e4ff]">
+          <a href="#" className="font-medium text-[#4dabf7] transition hover:text-[#c5e4ff]">
             IT Support
           </a>
           <div className="mt-4 flex flex-wrap items-center justify-center gap-2.5">

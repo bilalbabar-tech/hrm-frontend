@@ -132,7 +132,7 @@ export const DashboardLayout = () => {
                             <div className="hidden h-8 w-px bg-white/10 sm:block" /> */}
 
                             <Link
-                                to={'/employee/profile-settings'}
+                                to={'/employee/profile/settings'}
                                 // type="button"
                                 aria-label="User profile"
                                 className="flex items-center gap-3 rounded-xl max-[450px]:p-0 p-2 text-left transition hover:bg-white/[0.04] focus:outline-none focus:ring-2 focus:ring-sky-400/40"
@@ -182,13 +182,33 @@ export const DashboardLayout = () => {
                                     }
                                 />
                                 <Route path="/hr/employee-management/:id" element={<EmployeeDetail />} />
-                                <Route path="/hr/performance-evaluation" element={<HrEvaluation />} />
+                                <Route 
+                                    path="/hr/performance-evaluation" 
+                                    element={
+                                        <ProtectedRoute
+                                            module="hr-performance-evaluation"
+                                            action="edit"
+                                        >
+                                            <HrEvaluation />
+                                        </ProtectedRoute>
+                                    }
+                                />
                                 <Route path="/employee/dashboard" element={<MyDashboard />} />
                                 <Route path="/employee/profile" element={<MyProfile />} />
                                 <Route path="/employee/my-evaluation" element={<Evaluations />} />
                                 <Route path="/employee/evaluation-form" element={<EvaluationForm />} />
-                                <Route path="/administartion/roles-permissions" element={<RolesPermissions />} />
-                                <Route path="/employee/profile-settings" element={<Settings />} />
+                                <Route 
+                                    path="/administartion/roles-permissions" 
+                                    element={
+                                        <ProtectedRoute
+                                            module="administartion-roles-permissions"
+                                            action="edit"
+                                        >
+                                            <RolesPermissions />
+                                        </ProtectedRoute>
+                                    } 
+                                />
+                                <Route path="/employee/profile/settings" element={<Settings />} />
                                 {/* Fallback: unknown route → dashboard */}
                                 {/* <Route path="*" element={<Navigate to="/dashboard" replace />} /> */}
                             </Routes>

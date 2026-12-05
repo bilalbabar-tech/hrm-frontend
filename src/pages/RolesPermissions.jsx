@@ -498,7 +498,7 @@ function EmployeeAccessTab() {
             <select
               value={selectedEmployeeId}
               onChange={(e) => selectEmployee(e.target.value)}
-              className="cursor-pointer w-full rounded-2xl border border-blue-400/20 bg-[#061426] px-4 py-3 text-sm text-[#F0F7FF] outline-none transition-all focus:border-[#3B9EFF]/70 focus:ring-2 focus:ring-[#3B9EFF]/15"
+              className="capitalize cursor-pointer w-full rounded-2xl border border-blue-400/20 bg-[#061426] px-4 py-3 text-sm text-[#F0F7FF] outline-none transition-all focus:border-[#3B9EFF]/70 focus:ring-2 focus:ring-[#3B9EFF]/15"
             >
               <option value="">Select Employee</option>
               {employees.map((emp) => (

@@ -1,5 +1,5 @@
 
-import { useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useGetProfile } from "../../hooks/useGetProfile.js";
 import {
     UserRound,
@@ -25,11 +25,11 @@ import { useMutation } from "@tanstack/react-query";
 import { toast } from "react-toastify";
 
 const Settings = () => {
-    const { getProfile, isFetchingProfile } = useGetProfile();
+    const { getProfile } = useGetProfile();
     const { user } = useSelector((state) => state.auth);
     const fileInputRef = useRef(null);
-    const [profileData, setProfileData] = useState(user?.employeeId);
-    const [profileImage, setProfileImage] = useState(user?.employeeId?.profilePhotoUrl?.url || null)
+    const [profileData, setProfileData] = useState();
+    const [profileImage, setProfileImage] = useState()
     const [previewImage, setPreviewImage] = useState(null);
     const [showPasswords, setShowPasswords] = useState({
         current: false,
@@ -51,6 +51,17 @@ const Settings = () => {
     const mutedText = "text-[#7A9BB8]";
 
     const employeeId = user?.employeeId?._id;
+
+    const { mutate: fetchEmployee, isPending: isFetchingEmployee } = useMutation({
+        mutationFn: (payload) => apis.fetchSingleEmployee(employeeId, payload),
+        onError: (error) => {
+            console.error("Failed to fetch my profile setting", error)
+        },
+        onSuccess: ({ data }) => {
+            setProfileData(data?.data)
+            setProfileImage(data?.data?.profilePhotoUrl?.url || null)
+        },
+    });
 
     const { mutate: updateProfileImage, isPending: isUpdatingProfileImage } = useMutation({
         mutationFn: (formData) => apis.updateProfileImage(employeeId, formData),
@@ -157,6 +168,25 @@ const Settings = () => {
         updatePassword(payload);
     };
 
+    useEffect(() => {
+        const payload = {
+            fields: [
+                "name",
+                "designation",
+                "empPrefix",
+                "email",
+                "workingStatus",
+                "profilePhotoUrl",
+                "status"
+            ],
+        }
+        fetchEmployee(payload)
+    }, [])
+
+    useEffect(() => {
+        getProfile();
+    }, [])
+
     const passwordFields = [
         {
             name: "currentPassword",
@@ -189,39 +219,6 @@ const Settings = () => {
 
                 <div className="relative flex flex-col items-center text-center">
                     {/* Profile Image */}
-                    {/* <div className="group relative mb-4">
-                        <div className="flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-2 border-[#3B9EFF]/40 bg-gradient-to-br from-[#155575] to-[#0E6B83] p-1 shadow-[0_0_30px_rgba(59,158,255,0.12)] sm:h-32 sm:w-32">
-                            {profileImage ? (
-                                <img
-                                    src={profileImage}
-                                    alt="Employee Profile"
-                                    className="h-full w-full rounded-full object-cover"
-                                />
-                            ) : (
-                                <div className="flex h-full w-full items-center justify-center rounded-full bg-[#0A2035] text-3xl font-bold tracking-wider text-[#79C8F0]">
-                                    {getAvatarData(profileData?.name).initials}
-                                </div>
-                            )}
-                        </div>
-
-                        <button
-                            type="button"
-                            onClick={() => fileInputRef.current?.click()}
-                            className="cursor-pointer absolute bottom-1 right-1 flex h-9 w-9 items-center justify-center rounded-full border-2 border-[#061426] bg-gradient-to-r from-[#155575] to-[#0E6B83] text-white shadow-lg transition hover:scale-105 hover:brightness-110"
-                            title="Change profile picture"
-                        >
-                            <Camera size={16} />
-                        </button>
-
-                        <input
-                            ref={fileInputRef}
-                            type="file"
-                            accept="image/*"
-                            className="hidden"
-                            onChange={handleImageChange}
-                            disabled={isUpdatingProfileImage}
-                        />
-                    </div> */}
                     <div className="group relative mb-4">
                         <div className="relative flex h-28 w-28 items-center justify-center overflow-hidden rounded-full border-2 border-[#3B9EFF]/40 bg-gradient-to-br from-[#155575] to-[#0E6B83] p-1 shadow-[0_0_30px_rgba(59,158,255,0.12)] sm:h-32 sm:w-32">
                             {profileImage ? (

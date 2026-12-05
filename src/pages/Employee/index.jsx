@@ -16,7 +16,7 @@ export default function Employees() {
     const navigate = useNavigate();
     const [employees, setEmployees] = useState([]);
     const [currentPage, setCurrentPage] = useState(1);
-    const [perPage] = useState(5);
+    const [perPage] = useState(10);
     const [pagination, setPagination] = useState({});
     const [isModalOpen, setIsModalOpen] = useState(false);
     const [isEditMode, setIsEditMode] = useState(false);
@@ -77,13 +77,13 @@ export default function Employees() {
     const { mutate: mutateAddEmployee, isPending: isAddingEmployee } = useMutation({
         mutationFn: (value) => apis.addEmployees(value),
         onError: (error) => {
-            toast.error(error?.response?.data?.message || error?.message || "Failed to add employee");
+            toast.error(error || error?.message || "Failed to add employee");
             console.error("error--add-employee", error);
         },
         onSuccess: () => {
             mutateFetchEmlpoyees({ page: currentPage, limit: perPage });
             closeEmployeeModal();
-            toast.success("Employee added successfully");
+            toast.success("Employee added successfully to the portal.");
         },
     });
 
@@ -91,7 +91,7 @@ export default function Employees() {
         mutationFn: ({ employeeId, formDataToSubmit }) => apis.updateEmployee({ employeeId, formDataToSubmit }),
         onError: (error) => {
             toast.error(
-                error?.response?.data?.message ||
+                error ||
                 error?.message ||
                 "Failed to update employee"
             );
@@ -100,7 +100,7 @@ export default function Employees() {
         onSuccess: () => {
             mutateFetchEmlpoyees({ page: currentPage, limit: perPage });
             closeEmployeeModal();
-            toast.success("Employee updated successfully");
+            toast.success("Employee details updated successfully.");
         },
     });
 
@@ -143,7 +143,7 @@ export default function Employees() {
 
             {/* Employees Table */}
             <div
-                className="max-h-[660px] overflow-y-auto overflow-x-auto rounded-2xl border border-blue-400/15 bg-[#08182A]/90 shadow-[0_12px_40px_rgba(2,8,23,0.35)] backdrop-blur-xl custom-sidebar-scroll"
+                className="max-h-[615px] overflow-y-auto overflow-x-auto rounded-2xl border border-blue-400/15 bg-[#08182A]/90 shadow-[0_12px_40px_rgba(2,8,23,0.35)] backdrop-blur-xl custom-sidebar-scroll"
                 data-aos="zoom-in-up"
                 data-aos-offset="200"
                 data-aos-delay="50"
@@ -204,7 +204,7 @@ export default function Employees() {
                                                 <p className="mb-1.5 w-fit rounded-full border border-[#3B9EFF]/20 bg-[#155575]/20 px-2.5 py-1 text-[10px] font-semibold tracking-wide text-[#7BC9F0]">
                                                     {emp.empPrefix}
                                                 </p>
-                                                <p className="my-1 cursor-pointer text-sm font-semibold text-[#F0F7FF] transition-colors hover:text-[#7BC9F0]">
+                                                <p className="capitalize my-1 cursor-pointer text-sm font-semibold text-[#F0F7FF] transition-colors hover:text-[#7BC9F0]">
                                                     {emp?.name}
                                                 </p>
                                                 <p className="truncate text-xs text-[#7A9BB8]">

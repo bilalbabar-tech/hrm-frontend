@@ -5,14 +5,14 @@ export default function AccessDenied() {
     const navigate = useNavigate();
 
     return (
-        <div className="min-h-[80vh] flex items-center justify-center p-6">
+        <div className="min-h-[80vh] flex items-center justify-center p-6 rounded-2xl border border-[#244663] bg-[#061426]/60">
             <div className="max-w-md w-full text-center">
 
-                <div className="w-20 h-20 mx-auto mb-6 rounded-2xl
+                <div className="w-16 h-16 mx-auto mb-6 rounded-2xl
                     bg-rose-400/10 border border-rose-400/20
                     flex items-center justify-center">
 
-                    <ShieldX size={38} className="text-rose-400" />
+                    <ShieldX size={35} className="text-rose-400" />
                 </div>
 
                 <h1 className="text-3xl font-bold text-white mb-3">
@@ -25,15 +25,16 @@ export default function AccessDenied() {
                     this is a mistake.
                 </p>
 
-                <button
-                    onClick={() => navigate(-1)}
-                    className="inline-flex items-center gap-2 px-5 py-3
-                    rounded-xl bg-sky-400/10 border border-sky-300/20
-                    text-sky-300 hover:bg-sky-400/20 transition-all cursor-pointer"
-                >
-                    <ArrowLeft size={17} />
-                    Go Back
-                </button>
+                <div className="mb-3 flex flex-wrap justify-center gap-3 border-white/10 p-4 sm:px-6">
+                    <button
+                        type="button"
+                        onClick={() => navigate('/employee/dashboard')}
+                        className="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-blue-400/30 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C] px-5 py-2.5 text-sm font-semibold text-white shadow-lg shadow-cyan-950/20 transition hover:brightness-110 disabled:cursor-not-allowed disabled:opacity-50"
+                    >
+                        <ArrowLeft size={18} />
+                        Go Back
+                    </button>
+                </div>
 
             </div>
         </div>

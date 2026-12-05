@@ -188,7 +188,7 @@ const MyProfile = ({ employee = {}, onBack = () => window.history.back() }) => {
                                 </div> */}
                                 <div className="mt-3 flex flex-wrap gap-x-5 gap-y-2 text-sm text-slate-400">
                                     <span className="inline-flex items-center gap-1.5"><UserRound size={14} className="text-sky-400" /> ID: {profileData?.empPrefix}</span>
-                                    <span className="inline-flex items-center gap-1.5"><BriefcaseBusiness size={14} className="text-sky-400" /> Manager: {profileData?.manager?._id ? profileData?.manager?.name : "No Assigned"}</span>
+                                    <span className="inline-flex items-center gap-1.5 capitalize"><BriefcaseBusiness size={14} className="text-sky-400" /> Manager: {profileData?.manager?._id ? profileData?.manager?.name : "No Assigned"}</span>
                                     <span className="inline-flex items-center gap-1.5"><CalendarDays size={14} className="text-sky-400" /> Joined: {formatDate1(profileData?.joiningDate)}</span>
                                     <span className="inline-flex items-center gap-1.5"><MailIcon size={14} className="text-sky-400" /> Email: {profileData?.email}</span>
                                 </div>

@@ -1,4 +1,4 @@
-import React, { useEffect, useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { ErrorMessage, Field, Form, Formik } from "formik";
 import * as Yup from "yup";
 import { CarFront, Fuel, FileText, Pencil, Plus, Save, Smartphone, X, History, ClipboardCheck, HandCoins } from "lucide-react";
@@ -68,13 +68,22 @@ const validationFor = (type) => {
     const shape = {};
     TYPES[type].fields.forEach((key) => {
         if (key === "status") shape[key] = Yup.string().oneOf(["active", "inactive"]).required("Status is required");
-        else if (key === "effectiveDate" || key === "tillDate") shape[key] = Yup.date().typeError("Select a valid date").required(`${META[key][0]} is required`);
+        // else if (key === "effectiveDate" || key === "tillDate") shape[key] = Yup.date().typeError("Select a valid date").required(`${META[key][0]} is required`);
+        else if (key === "effectiveDate") shape[key] = Yup.date().typeError("Select a valid date").required(`${META[key][0]} is required`);
         else if (["amount", "litre", "km"].includes(key)) {
             let rule = Yup.number().typeError("Enter a valid number").required(`${META[key][0]} is required`);
             if (key !== "km") rule = rule.moreThan(0, `${META[key][0]} must be greater than zero`);
             else rule = rule.min(0, "KM cannot be negative");
             shape[key] = rule;
-        } else shape[key] = Yup.string().trim().required(`${META[key][0]} is required`);
+        } 
+        else if (key === "carName") shape[key] = Yup.string().required(`${META[key][0]} is required`);
+        else if (key === "registrationNo") shape[key] = Yup.string().required(`${META[key][0]} is required`);
+        else if (key === "model") {
+            shape[key] = Yup.string()
+                .matches(/^\d{4}$/, "Model must be a valid 4-digit year (e.g. 2019)")
+                .required(`${META[key][0]} is required`);
+        }
+        else null
     });
     return Yup.object(shape).test("date-order", "Till Date must be on or after Effective Date", (v) =>
         !v?.effectiveDate || !v?.tillDate || new Date(v.tillDate) >= new Date(v.effectiveDate)
@@ -119,7 +128,7 @@ function AllowanceInput({ name }) {
     return (
         <div>
             <label htmlFor={name} className={labelClass}>
-                {label} <span className="text-red-400">*</span>
+                {label} {label == 'Till Date' ? null : <span className="text-red-400">*</span>}
             </label>
 
             {type === "select" ? (
@@ -211,7 +220,7 @@ function AllowanceTable({ type, items, onEdit, user, employeeId }) {
 
 function Allowances({ employeeId, onSave }) {
     const { user } = useSelector((state) => state.auth);
-    const isHR = ["hr manager", "manager hr"].includes(
+    const isHR = ["hr manager", "manager hr", "ceo"].includes(
         user?.role?.name?.trim().toLowerCase()
     );
     const [profileData, setProfileData] = useState(null);
@@ -315,16 +324,16 @@ function Allowances({ employeeId, onSave }) {
             >
                 <div className="mb-5 grid gap-3 sm:grid-cols-2">
                     <MiniStat
-                        title="Active allowance records"
+                        title="Allowance records"
                         value={activeCount}
                         subtitle="Currently active allowances"
                         icon={ClipboardCheck}
                         tone="border-sky-400/20 bg-sky-400/10 text-sky-300"
                     />
                     <MiniStat
-                        title="Total active monthly amount"
+                        title="Total monthly amount"
                         value={currency(activeAmount)}
-                        subtitle="Combined monthly allowance amount"
+                        subtitle="Combined monthly active allowance amount"
                         icon={HandCoins}
                         tone="border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
                     />
@@ -348,7 +357,7 @@ function Allowances({ employeeId, onSave }) {
                                     </div>
                                     {/* Add Hide Logic */}
                                     {isHR ? <button type="button" onClick={() => openCreate(type)}
-                                        className="inline-flex items-center gap-2 rounded-xl border border-blue-400/30 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C] px-4 py-2.5 text-xs font-semibold text-white hover:brightness-110">
+                                        className="cursor-pointer inline-flex items-center gap-2 rounded-xl border border-blue-400/30 bg-gradient-to-r from-[#155575] via-[#0E3D56] to-[#082A3C] px-4 py-2.5 text-xs font-semibold text-white hover:brightness-110">
                                         <Plus size={15} /> Add {type}
                                     </button>
                                         : null

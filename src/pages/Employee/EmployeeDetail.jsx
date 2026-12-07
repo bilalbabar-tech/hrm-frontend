@@ -43,8 +43,8 @@ const EmployeeDetail = ({
 }) => {
   const { id } = useParams();
   const { permissions, user } = useSelector((state) => state.auth);
-  const accessPermission = permissions["hr-employees-managemenWt"]
-  const isHR = ["hr manager", "hr assistant", "hr"].includes(
+  const accessPermission = permissions["hr-employees-management"]
+  const isHR = ["hr manager", "hr assistant", "hr", "ceo"].includes(
     user?.role?.name?.trim().toLowerCase()
   );
   const [activeTab, setActiveTab] = useState("Overview");
@@ -63,7 +63,7 @@ const EmployeeDetail = ({
   const hasAccess = isHR || accessPermission?.length > 0;
 
   useEffect(() => {
-    if (!isHR || accessPermission?.length > 0) {
+    if (!isHR || accessPermission?.length <= 0) {
       return;
     }
     if (activeTab == "Overview") {
@@ -165,19 +165,19 @@ const EmployeeDetail = ({
       default: return null;
     }
   };
-  if (!isHR || accessPermission?.length <= 0) {
-    return (
-      <div className="flex min-h-[60vh] flex-col items-center justify-center text-center">
-        <h2 className="text-xl font-semibold text-white">
-          Access Denied
-        </h2>
+  // if (!isHR || accessPermission?.length <= 0) {
+  //   return (
+  //     <div className="flex min-h-[60vh] flex-col items-center justify-center text-center">
+  //       <h2 className="text-xl font-semibold text-white">
+  //         Access Denied
+  //       </h2>
 
-        <p className="mt-2 text-sm text-gray-400">
-          You don't have permission to access this employee profile.
-        </p>
-      </div>
-    );
-  }
+  //       <p className="mt-2 text-sm text-gray-400">
+  //         You don't have permission to access this employee profile.
+  //       </p>
+  //     </div>
+  //   );
+  // }
 
   if (isFetchingEmployee && !profileData) {
     return <MyProfileSkeleton />;

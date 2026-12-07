@@ -89,7 +89,7 @@ function FormFieldError({ name }) {
 const JobDescription = ({ hasAccess = true, employeeId }) => {
     const id = employeeId
     const { user } = useSelector((state) => state.auth);
-    const isHR = ["hr manager", "manager hr"].includes(
+    const isHR = ["hr manager", "manager hr", "ceo"].includes(
         user?.role?.name?.trim().toLowerCase()
     );
 
@@ -263,6 +263,21 @@ const JobDescription = ({ hasAccess = true, employeeId }) => {
                         {jobDescription.responsibilities ||
                             jobDescription.summary ? (
                             <div className="space-y-5">
+                                {/* Effective Date */}
+                                {jobDescription.effectiveDate && (
+                                    <div className="flex items-center justify-between rounded-xl border border border-[#244663] bg-[#061426]/60 px-4 py-3">
+                                        <span className="text-sm font-medium text-[#F0F7FF]">
+                                            Effective Date
+                                        </span>
+                                        <span className="text-sm font-medium text-[#C5D9EA]">
+                                            {new Date(
+                                                jobDescription.effectiveDate
+                                            ).toLocaleDateString()}
+                                        </span>
+                                    </div>
+                                )}
+
+                                {/* Role Summary */}
                                 <div className="relative overflow-hidden rounded-2xl border border border-[#244663] bg-[#061426]/60 p-5">
                                     <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#3B9EFF]/[0.06] blur-2xl" />
                                     <div className="relative">
@@ -318,20 +333,6 @@ const JobDescription = ({ hasAccess = true, employeeId }) => {
                                         </p>
                                     )}
                                 </div>
-
-                                {/* Effective Date */}
-                                {jobDescription.effectiveDate && (
-                                    <div className="flex items-center justify-between rounded-xl border border border-[#244663] bg-[#061426]/60 px-4 py-3">
-                                        <span className="text-sm font-medium text-[#F0F7FF]">
-                                            Effective Date
-                                        </span>
-                                        <span className="text-sm font-medium text-[#C5D9EA]">
-                                            {new Date(
-                                                jobDescription.effectiveDate
-                                            ).toLocaleDateString()}
-                                        </span>
-                                    </div>
-                                )}
                             </div>
                         ) : (
                             <div className="rounded-2xl border border-dashed border-blue-400/15 bg-white/[0.02] px-4 py-10 text-center">
@@ -377,6 +378,22 @@ const JobDescription = ({ hasAccess = true, employeeId }) => {
                             {({ isSubmitting, dirty }) => (
                                 <Form className="">
                                     <div className="space-y-5 overflow-y-auto p-5 sm:p-6">
+                                        {/* Effective Date */}
+                                        <div>
+                                            <label
+                                                htmlFor="effectiveDate"
+                                                className={labelClass}
+                                            >
+                                                Effective Date
+                                            </label>
+                                            <Field
+                                                id="effectiveDate"
+                                                name="effectiveDate"
+                                                type="date"
+                                                className={`${inputClass} [color-scheme:dark]`}
+                                            />
+                                            <FormFieldError name="effectiveDate" />
+                                        </div>
                                         {/* Summary */}
                                         <div>
                                             <label
@@ -397,7 +414,6 @@ const JobDescription = ({ hasAccess = true, employeeId }) => {
                                             />
                                             <FormFieldError name="summary" />
                                         </div>
-
                                         {/* Responsibilities */}
                                         <div>
                                             <label
@@ -449,24 +465,7 @@ const JobDescription = ({ hasAccess = true, employeeId }) => {
                                                 Use formatting options to organize responsibilities into numbered or bullet lists.
                                             </p>
                                             <FormFieldError name="responsibilities" />
-                                        </div>
-
-                                        {/* Effective Date */}
-                                        <div>
-                                            <label
-                                                htmlFor="effectiveDate"
-                                                className={labelClass}
-                                            >
-                                                Effective Date
-                                            </label>
-                                            <Field
-                                                id="effectiveDate"
-                                                name="effectiveDate"
-                                                type="date"
-                                                className={`${inputClass} [color-scheme:dark]`}
-                                            />
-                                            <FormFieldError name="effectiveDate" />
-                                        </div>
+                                        </div>     
                                     </div>
 
                                     {/* Footer */}

@@ -240,7 +240,7 @@ const JobDescription = ({ hasAccess = true, employeeId }) => {
                 onCreate={!isHR ? null : (!jobDescription?.summary && openCreateModal)}
                 // onEdit={jobDescription?.summary && openEditModal}
                 onEdit={isHR ? (jobDescription?.summary && openEditModal) : null}
-                // hidden={}
+            // hidden={}
             >
                 {isFetchingJds ? (
                     <EmptyState
@@ -262,14 +262,14 @@ const JobDescription = ({ hasAccess = true, employeeId }) => {
                         {/* Role Summary */}
                         {jobDescription.responsibilities ||
                             jobDescription.summary ? (
-                            <div className="space-y-5">
+                            <div className="space-y-5 min-w-0 w-full">
                                 {/* Effective Date */}
                                 {jobDescription.effectiveDate && (
-                                    <div className="flex items-center justify-between rounded-xl border border border-[#244663] bg-[#061426]/60 px-4 py-3">
+                                    <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 sm:gap-4 rounded-xl border border-[#244663] bg-[#061426]/60 px-4 py-3 min-w-0">
                                         <span className="text-sm font-medium text-[#F0F7FF]">
                                             Effective Date
                                         </span>
-                                        <span className="text-sm font-medium text-[#C5D9EA]">
+                                        <span className="text-sm font-medium text-[#C5D9EA] break-words sm:text-right">
                                             {new Date(
                                                 jobDescription.effectiveDate
                                             ).toLocaleDateString()}
@@ -278,49 +278,49 @@ const JobDescription = ({ hasAccess = true, employeeId }) => {
                                 )}
 
                                 {/* Role Summary */}
-                                <div className="relative overflow-hidden rounded-2xl border border border-[#244663] bg-[#061426]/60 p-5">
+                                <div className="relative overflow-hidden rounded-2xl border border-[#244663] bg-[#061426]/60 p-4 sm:p-5 min-w-0">
                                     <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-[#3B9EFF]/[0.06] blur-2xl" />
-                                    <div className="relative">
-                                        <div className="mb-3 flex items-center gap-3">
-                                            <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#3B9EFF]/20 bg-[#155575]/25">
+                                    <div className="relative min-w-0">
+                                        <div className="mb-3 flex items-center gap-3 min-w-0">
+                                            <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#3B9EFF]/20 bg-[#155575]/25">
                                                 <FileText size={17} className="text-[#79C8F0]" />
                                             </div>
-                                            <div>
+                                            <div className="min-w-0">
                                                 <p className="text-xs font-semibold uppercase tracking-wider text-[#79C8F0]">
                                                     Role Summary
                                                 </p>
-                                                <p className="mt-0.5 text-[11px] text-[#7A9BB8]">
+                                                <p className="mt-0.5 text-[11px] text-[#7A9BB8] break-words">
                                                     Overview of the employee's role
                                                 </p>
                                             </div>
                                         </div>
-                                        <p className="whitespace-pre-wrap text-sm leading-7 text-[#C5D9EA]">
+                                        <p className="whitespace-pre-wrap break-words [overflow-wrap:anywhere] text-sm leading-7 text-[#C5D9EA]">
                                             {jobDescription.summary || "No role summary available."}
                                         </p>
                                     </div>
                                 </div>
 
                                 {/* Key Responsibilities */}
-                                <div className="rounded-2xl border border border-[#244663] bg-[#061426]/60 p-5">
-                                    <div className="mb-5 flex items-center gap-3 border-b border-blue-400/10 pb-4">
-                                        <div className="flex h-9 w-9 items-center justify-center rounded-xl border border-[#3B9EFF]/20 bg-[#155575]/20">
+                                <div className="rounded-2xl border border-[#244663] bg-[#061426]/60 p-4 sm:p-5 min-w-0">
+                                    <div className="mb-5 flex flex-col min-[400px]:flex-row min-[400px]:items-center gap-3 border-b border-blue-400/10 pb-4">
+                                        <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-xl border border-[#3B9EFF]/20 bg-[#155575]/20">
                                             <BriefcaseBusiness
                                                 size={17}
                                                 className="text-[#75C8F5]"
                                             />
                                         </div>
-                                        <div>
+                                        <div className="min-w-0">
                                             <h3 className="text-sm font-semibold text-[#F0F7FF]">
                                                 Key Responsibilities
                                             </h3>
-                                            <p className="mt-0.5 text-xs text-[#7A9BB8]">
+                                            <p className="mt-0.5 text-xs text-[#7A9BB8] break-words">
                                                 Duties and responsibilities assigned to this role
                                             </p>
                                         </div>
                                     </div>
                                     {jobDescription.responsibilities ? (
                                         <div
-                                            className="responsibility-content min-w-0 text-sm leading-7 text-[#B8CCDE]"
+                                            className="responsibility-content min-w-0 max-w-full overflow-x-auto break-words [overflow-wrap:anywhere] text-sm leading-7 text-[#B8CCDE]"
                                             dangerouslySetInnerHTML={{
                                                 __html: DOMPurify.sanitize(
                                                     jobDescription.responsibilities
@@ -465,7 +465,7 @@ const JobDescription = ({ hasAccess = true, employeeId }) => {
                                                 Use formatting options to organize responsibilities into numbered or bullet lists.
                                             </p>
                                             <FormFieldError name="responsibilities" />
-                                        </div>     
+                                        </div>
                                     </div>
 
                                     {/* Footer */}

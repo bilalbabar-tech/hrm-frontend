@@ -371,7 +371,7 @@ const Settings = () => {
                                         onClick={() =>
                                             togglePasswordVisibility(field.key)
                                         }
-                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7A9BB8] transition hover:text-[#79C8F0]"
+                                        className="absolute right-3 top-1/2 -translate-y-1/2 text-[#7A9BB8] transition hover:text-[#79C8F0] cursor-pointer"
                                         tabIndex={-1}
                                     >
                                         {showPasswords[field.key] ? (

@@ -6,7 +6,7 @@ const ToastWrapper = () => {
   return (
     <ToastContainer
       position="top-center"
-      autoClose={2500}
+      autoClose={5000}
       newestOnTop
       closeOnClick
       rtl={false}

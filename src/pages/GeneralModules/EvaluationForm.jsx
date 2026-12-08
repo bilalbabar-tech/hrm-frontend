@@ -439,7 +439,7 @@ function EvaluationFormFields({ employee, evaluatorId, onBack, onSubmit, onLoadi
                   }))}
                 >
                   <option value="">Select increment percentage</option>
-                  {[2, 4, 6, 8].map((percentage) => (
+                  {[5, 10, 15].map((percentage) => (
                     <option key={percentage} value={percentage}>{percentage}%</option>
                   ))}
                 </SelectInput>

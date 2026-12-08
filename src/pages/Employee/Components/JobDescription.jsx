@@ -21,6 +21,7 @@ import SectionCardHeader from "../../../components/SectionCardHeader";
 import ModalWrapper from "../../../components/ModalWrapper";
 import apis from "../../../apis";
 import { useSelector } from "react-redux";
+import { formatDate1 } from "../../../utils/helper";
 
 const mutedText = "text-[#7A9BB8]";
 const primaryText = "text-[#F0F7FF]";
@@ -270,9 +271,7 @@ const JobDescription = ({ hasAccess = true, employeeId }) => {
                                             Effective Date
                                         </span>
                                         <span className="text-sm font-medium text-[#C5D9EA] break-words sm:text-right">
-                                            {new Date(
-                                                jobDescription.effectiveDate
-                                            ).toLocaleDateString()}
+                                            {formatDate1(jobDescription?.effectiveDate)}
                                         </span>
                                     </div>
                                 )}

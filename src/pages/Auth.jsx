@@ -61,8 +61,8 @@ export default function Auth() {
   const [showPassword, setShowPassword] = useState(false);
   const [remember, setRemember] = useState(false);
   const dispatch = useDispatch();
-  const [email, setEmail] = useState("viviana.peter@praetorian-pk.com");
-  const [password, setPassword] = useState("420000000000");
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [splashVisible, setSplashVisible] = useState(true);
 
   const splashRef = useRef(null);
